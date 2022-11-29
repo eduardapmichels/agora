@@ -11,7 +11,7 @@
                 </tr>
                 {% for texto in textos %}
                     <tr>
-                        <td><a href="#">{{texto.titulo}}</a></td>
+                        <td><a href="{% url 'texto_read' pasta.id texto.id %}">{{texto.titulo}}</a></td>
                         <td>{{texto.user.first_name}} {{texto.user.last_name}}</td>
                     </tr>
                 {% endfor %}

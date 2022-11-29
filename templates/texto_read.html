@@ -1,0 +1,40 @@
+{% extends "menu.html" %}
+{% load permission_tags %}
+{% block content %}
+<div><h1>{{texto.titulo}}</h1>
+           <!-- <h4>{{texto.autor}} | {{texto.ano_publicacao}}</h4>-->
+        <h4>{{texto.user}} | {{texto.curso}} | {{texto.ano_publicacao}}</h4>
+        <h6>{{texto.pasta_tematica.topico}} | {{texto.pasta_tematica.assunto_geral.assunto}}</h6>
+        </br></br></br>
+    </div>
+        <div class="container">
+            <div class="row"><h3>Resumo</h3>
+            <p>{{texto.resumo}}</p></br></br></div>
+            <div class="row">
+                <h3>Texto</h3>
+                <p style="width = 100 vw">{{texto.texto}}</p></br></br>
+            </div>
+        </div>
+        #Todo EXPORTAR por pdf
+
+        {% if user.is_autenticated%}
+            {% if user == texto.user or user|has_role:'professor' %}
+                <a class="btn btn-outline-dark" href="#" role="button">Publicar</a>
+                <a class="btn btn-outline-dark" href="#" role="button">Editar</a>
+                <a class="btn btn-outline-dark" href="#" role="button">Deletar</a>
+            {% endif %}
+        {% endif %}
+
+        <div>
+            {% if comentarios%}
+                {% for comentario in comentarios %}
+                    <b><p>{{comentario.user}}: </p></b>
+                    <p>{{comentario.descricao}}</p>
+                {% endfor %}
+
+            {% else %}
+                <p>Não há nenhum comentário para esse texto</p>
+            {% endif %}
+        </div>
+
+{% endblock content %}

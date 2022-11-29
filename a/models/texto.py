@@ -1,8 +1,8 @@
 from a.models.pasta_tematica import PastaTematica
 from .base import BaseModel
 from django.db import models
-from a.models.assunto_geral import AssuntoGeral
 from django.contrib.auth.models import User
+from a.models.curso import Curso
 
 '''
 def get_pasta():
@@ -20,12 +20,13 @@ def get_pasta():
 
 class Texto(BaseModel):
     """Textos"""
-    titulo = models.CharField(max_length = 50)
-    resumo = models.TextField(null=True, blank = False)
-    pasta_tematica = models.ForeignKey(PastaTematica, on_delete = models.CASCADE)
+    titulo = models.CharField(max_length = 200)
+    resumo = models.TextField(null=True, blank = True)
+    pasta_tematica = models.ForeignKey(PastaTematica, on_delete = models.SET_NULL, null = True, blank = False)
     texto = models.TextField()
-    ano_publicacao = models.PositiveIntegerField(null=True, blank = True)
+    ano_publicacao = models.PositiveIntegerField(null=True, blank = False)
     user =  models.ForeignKey(User, on_delete = models.SET_NULL, null=True, blank = False)
+    curso = models.ForeignKey(Curso, on_delete = models.SET_NULL, null = True, blank = False)
 
     class Meta():
         """É possível criar objetos AssuntoGeral"""
