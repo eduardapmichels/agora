@@ -1,0 +1,56 @@
+{% extends "menu.html" %}
+{% load permission_tags %}
+{% load static %}
+{% block content %}
+	<div class="cointainer">
+		<div class = "row">
+			<div class="col">
+				<div class="card" style="width: auto;">
+					<img src="{{usuario.foto}}" class="card-img-top" alt="foto de perfil">
+					<div class="card-body">
+						<h5 class="card-title">{{usuario.first_name}} {{usuario.last_name}}</h5>
+					</div>
+					<ul class="list-group list-group-flush">
+						<li class="list-group-item">{{usuario.email}}</li>
+						<li class="list-group-item">{{usuario.cpf}}</li>
+					</ul>
+					<div class="card-body">
+						{% if usuario|has_role:'professor' %}
+							<a href="#">Professores</a>
+						{% elif usuario|has_role:'autor' %}
+							<a href="{% url 'a:change_professor' usuario.id%}" class="card-link">Quer ser um professor?</a>
+						{% elif usuario|has_role:'usuario' %}
+							<a href="{% url 'a:change_autor' usuario.id%}" class="card-link">Quer ser um autor?</a>
+						{% endif %}
+						<a href="#" class="card-link">Atualizar</a>
+						<a href="#" class="card-link">Deletar</a>
+						<a href="{% url 'a:user_logout' usuario.id %}" class="card-link">Log out</a>
+					</div>
+				</div>
+			</div>
+			{% if usuario|has_role:'autor' %}
+				<div class="col">
+					<table class="table">
+						<tr><td>
+							<a href = "#">Textos</a>
+						</td></tr>
+						{% if usuario|has_role:'professor' %}
+							<tr><td>
+								<a href = "#">Usuários</a>
+							</td></tr>
+							<tr><td>
+								<a href = "#">Cursos</a>
+							</td></tr>
+							<tr><td>
+								<a href = "#">Assuntos Gerais</a>
+							</td></tr>
+							<tr><td>
+								<a href = "#">Pastas Temáticas</a>
+							</td></tr>
+						{% endif %}
+					</table>
+				</div>
+			{% endif %}
+		</div>
+	</div>
+{% endblock content %}

@@ -1,0 +1,28 @@
+{% extends "menu.html" %}
+{% block content %}
+<div><h1>Assuntos Gerais</h1></br></br></br></div>
+{% if assuntos %}
+    {% for assunto in assuntos %}
+        <div>
+            <div><h4>{{assunto.assunto}}</h4></br></div>
+            <table class="table">
+                <tr>
+                    <th>Pasta Temática</th>
+                    <th>Trabalhos</th>
+                </tr>
+                {% for pasta in pastas %}
+                    {% if pasta.assunto_geral == assunto %}
+                        <tr>
+                            <td><a href="{% url 'pasta_texto_list' pasta.id %}">{{pasta.topico}}</a></td>
+                            <td></td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            </table>
+            </br></br>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Não há nenhum assunto cadastrado, ainda :)</p>
+{% endif %}
+{% endblock content %}

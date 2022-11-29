@@ -1,0 +1,25 @@
+{% extends "menu.html" %}
+{% block content %}
+
+{% if pasta %}
+    <div><h1>{{pasta.topico}}</h1></br></br></br></div>
+        <div>
+            <table class="table">
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                </tr>
+                {% for texto in textos %}
+                    <tr>
+                        <td><a href="#">{{texto.titulo}}</a></td>
+                        <td>{{texto.user.first_name}} {{texto.user.last_name}}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+            </br></br>
+        </div>
+{% else %}
+    <div><h1>Pastas Temáticas</h1></br></br></br></div>
+    <p>Não há nenhuma pasta cadastrada, ainda :)</p>
+{% endif %}
+{% endblock content %}

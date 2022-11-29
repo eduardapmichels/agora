@@ -1,0 +1,33 @@
+.agoracapa {
+  display: inline-block;
+  position: relative;
+}
+
+.agoracapa figcaption {
+  position: absolute;
+  top: 25%;
+  right: 30%;
+  font-size: 90px;
+  color: darkgray;
+  font-family: 'DM Serif Display', serif;
+}
+
+.agoracapa ul {
+  width: 250px;
+  position: absolute;
+  display: inline-block;
+  top: 45%;
+  right: 42%;
+  color: black;
+  text-align: center;
+}
+
+.agoracapa ul li a {
+  color: black;
+  text-decoration: none;
+}
+
+.agoracapa ul li a:hover {
+  color: rgb(76, 87, 97);
+  text-decoration: none;
+}

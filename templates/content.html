@@ -1,0 +1,17 @@
+{% extends "menu.html" %}
+{% load static %}
+{% block background %}
+    <div class="agoracapa">
+        <img src="{% static 'img/agoracapa.png' %}" width="100%">
+        <figcaption>Ágora</br>em conjunto</figcaption>
+    </div>
+    <div class="agoracapa">
+        <img src="{% static 'img/fundo_assunto.png' %}" width="100%">
+        <ul>
+            <a>Últimos assuntos adicionados</a>
+            {% for assunto in assuntos %}
+                <li><a href="#" class="link_assuntos">{{assunto.assunto}}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock background %}

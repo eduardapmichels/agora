@@ -1,0 +1,30 @@
+{% extends "menu.html" %}
+{% load permission_tags %}
+{% load static %}
+{% block content %}
+<h1>Trocar de papel</h1></br></br>
+
+{% if mensagem %}
+	<p>{{mensagem}}</p>
+{% endif %}
+
+{% if usuario|has_role:"autor" %}
+	<form action="{% url 'a:change_professor' usuario.id %}" method="POST">
+			{%csrf_token%}
+			{{form.as_p}}
+		<button type = 'submit' class="btn btn-light">Enviar</button>
+	</form>
+
+
+{% elif usuario|has_role:"usuario" %}
+	<form action="{% url 'a:change_autor' usuario.id %}" method="POST">
+			{%csrf_token%}
+			{{form.as_p}}
+		<button type = 'submit' class="btn btn-light">Enviar</button>
+	</form>
+
+
+
+{% endif %}
+
+{% endblock content %}
