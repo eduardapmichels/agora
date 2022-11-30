@@ -3,11 +3,7 @@
 {% block content %}
 <div><h1>{{texto.titulo}}</h1>
         <h4>{{texto.autor}} | {{texto.ano_publicacao}}</h4>
-        {% if texto.curso == null %}
             <h4>{{texto.user}} | {{texto.ano_publicacao}}</h4>
-        {% elif %}
-            <h4>{{texto.user}} | {{texto.curso}} | {{texto.ano_publicacao}}</h4>
-        {% endif %}
         <h6>{{texto.pasta_tematica.topico}} | {{texto.pasta_tematica.assunto_geral.assunto}}</h6>
         </br></br></br>
     </div>
