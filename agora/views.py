@@ -30,7 +30,7 @@ def assuntos_pasta_list(request):
 
 def pasta_texto_list(request, pasta_id):
 	pasta = get_object_or_404(PastaTematica, pk = pasta_id)
-	textos = Texto.objects.filter(pasta_tematica = pasta)
+	textos = Texto.objects.filter(pasta_tematica = pasta).filter(publico = True)
 	# quantidade de trabalhos em uma pasta tematica
 	context = {
 		'textos': textos,
