@@ -11,7 +11,7 @@ from a.models.usuario import Usuario
 def user_create(request):
 	if request.method == "POST":
 		form = UsuarioForm(request.POST)
-		
+
 		username = request.POST.get('username')
 		first_name = request.POST.get('first_name')
 		last_name = request.POST.get('last_name')
@@ -23,7 +23,7 @@ def user_create(request):
 
 		if form.is_valid():
 			if password == password_confirma:
-				#if User.objects.filter(username=self. cleaned_data['username']).exists():
+				#if User.objects.filter(username=username.cleaned_data['username']).exists():
 				#	'''mensagem = 'Nome de usuario já existe'
 				#	context = {
 				#		'form':form,
