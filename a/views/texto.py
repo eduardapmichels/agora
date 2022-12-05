@@ -7,7 +7,7 @@ from a.models.texto import Texto
 from a.models.comentario import  Comentario
 
 
-def texto_read(request, pasta_id, texto_id):
+def texto_read(request, texto_id):
 	texto = get_object_or_404(Texto, pk = texto_id)
 	comentarios = Comentario.objects.filter(descricao = texto)
 	context = {
@@ -16,9 +16,26 @@ def texto_read(request, pasta_id, texto_id):
 	}
 	return render(request, 'texto_read.html', context)
 
-def texto_update(request, texto_id):
-	#texto = get_object_or_404
-	pass
+def texto_update(request,texto_id):
+	texto = get_object_or_404(Texto, texto_id)
+	form = TextoForm(request.POST, instance=texto)
+	if request.method == 'POST':
+		if form.is_valid():
+			form.save()
+			return redirect('texto_read', texto.id)
+
+		else:
+			context = {
+				'form': form,
+				'mensagem': 'Preencha os dados corretamente',
+			}
+			return render(request, 'texto_create.html', context)
+
+	else:
+		context = {
+			'form': form,
+		}
+		return render(request, 'texto_create.html', context)
 
 def texto_create(request):
 
@@ -42,13 +59,20 @@ def texto_create(request):
 		}
 		return render(request,'texto_create.html', context)
 
-def texto_delete(request, texto_id):
+def texto_delete(request,texto_id):
 	texto = get_object_or_404(Texto, pk = texto_id)
 	pasta = texto.pasta_tematica
 	texto.delete()
 	return redirect('pasta_texto_list', pasta.id)
 
-def texto_pub(request, texto_id):
-	#texto = get_object_or_404(Texto, pk = texto_id)
-	#if texto.texto
+def texto_pub(request,texto_id):
+	texto = get_object_or_404(Texto, pk=texto_id)
+	if texto.publico==True:
+		texto.publico=False
+	else:
+		texto.publico=True
+
+	return redirect('texto_read', texto_id)
+
+def texto_export(request, texto_id):
 	pass
