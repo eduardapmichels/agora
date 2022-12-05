@@ -16,6 +16,7 @@ def texto_read(request, texto_id):
 	}
 	return render(request, 'a/texto_read.html', context)
 
+@login_required
 def texto_update(request,texto_id):
 	texto = get_object_or_404(Texto, texto_id)
 	form = TextoForm(request.POST, instance=texto)
@@ -37,11 +38,13 @@ def texto_update(request,texto_id):
 		}
 		return render(request, 'a/texto_create.html', context)
 
-def texto_create(request):
-
+@login_required
+def texto_create(request, user_id):
+	user = get_object_or_404(User, pk = user_id)
 	if request.method == 'POST':
 		form = TextoForm(request.POST)
 		if form.is_valid():
+			form.user = user
 			form.save()
 			return redirect('a/texto_read', form.id)
 
@@ -59,12 +62,14 @@ def texto_create(request):
 		}
 		return render(request,'a/texto_create.html', context)
 
+@login_required
 def texto_delete(request,texto_id):
 	texto = get_object_or_404(Texto, pk = texto_id)
 	pasta = texto.pasta_tematica
 	texto.delete()
-	return redirect('pasta_texto_list', pasta.id)
+	return redirect('a:pasta_texto_list', pasta.id)
 
+@login_required
 def texto_pub(request,texto_id):
 	texto = get_object_or_404(Texto, pk=texto_id)
 	if texto.publico==True:
@@ -72,7 +77,7 @@ def texto_pub(request,texto_id):
 	else:
 		texto.publico=True
 
-	return redirect('texto_read', texto_id)
+	return redirect('a:texto_read', texto_id)
 
 @login_required
 def textos_proprios(request,user_id):
@@ -80,6 +85,7 @@ def textos_proprios(request,user_id):
 	textos = Texto.objects.filter(user = user)
 	context = {
 		'textos': textos,
+		'user': user,
 	}
 	return render(request, 'a/texto_proprio.html', context)
 

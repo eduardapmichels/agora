@@ -4,26 +4,24 @@ from . import views
 app_name = 'a'
 
 urlpatterns = [
-	#/a/autenticacao
-	path('cadastro/', views.user_create, name = 'user_create'),
-	path('login/', views.user_login, name = 'user_login'),
-	path('perfil/<int:user_id>/logout/', views.user_logout, name = 'user_logout'),
+	# /a/autenticacao
+	path('cadastro/', views.user_create, name='user_create'),
+	path('login/', views.user_login, name='user_login'),
+	path('perfil/<int:user_id>/logout/', views.user_logout, name='user_logout'),
 
-	#/a/perfil
-	path('perfil/<int:user_id>/', views.user_read, name = 'user_read'),
-	path('perfil/<int:user_id>/change_autor/', views.change_autor, name ='change_autor'),
-	path('perfil/<int:user_id>/change_professor/', views.change_professor, name ='change_professor'),
+	# /a/perfil
+	path('perfil/<int:user_id>/', views.user_read, name='user_read'),
+	path('perfil/<int:user_id>/change_autor/', views.change_autor, name='change_autor'),
+	path('perfil/<int:user_id>/change_professor/', views.change_professor, name='change_professor'),
 
-	#/a/perfil --> links
-	path('perfil/<int:user_id>/textosautorais', views.textos_proprios, name = 'textos_proprios'),
+	# /a/perfil --> links
+	path('perfil/<int:user_id>/texto/', views.textos_proprios, name='textos_proprios'),
+	path('perfil/<int:user_id>/texto/create/', views.texto_create, name='texto_create'),
 
-	#/a/assunto_geral/
-	path('assunto_geral/', views.assuntos_pasta_list, name = 'assuntos_pasta_list'),
-    path('assunto_geral/<int:pasta_id>/', views.pasta_texto_list, name = 'pasta_texto_list'),
+	# /a/assunto_geral/
+	path('assunto_geral/', views.assuntos_pasta_list, name='assuntos_pasta_list'),
+	path('assunto_geral/<int:pasta_id>/', views.pasta_texto_list, name='pasta_texto_list'),
 
-    #/a/textos
-    path('texto/<int:texto_id>', views.texto_read, name = 'texto_read')
-
-
-
+	# /a/textos
+	path('texto/<int:texto_id>/', views.texto_read, name='texto_read')
 ]

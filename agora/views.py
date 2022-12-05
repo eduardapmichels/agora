@@ -1,8 +1,9 @@
 from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.models import User
+from a.models.assunto_geral import AssuntoGeral
 
 def index(request):
-	assuntos = list(User.objects.all())
+	assuntos = list(AssuntoGeral.objects.all())
 	len_assuntos = len(assuntos)
 	if len_assuntos<5:
 		assuntos = assuntos
@@ -10,6 +11,6 @@ def index(request):
 		assuntos = assuntos[:5]
 
 	context = {
-		'assuntos' : assuntos
+		'assuntos':assuntos
 	}
 	return render(request, 'content.html', context)
