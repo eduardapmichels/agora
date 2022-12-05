@@ -3,6 +3,8 @@ from .base import BaseModel
 from django.db import models
 from django.contrib.auth.models import User
 from a.models.curso import Curso
+from django.core.validators import MaxValueValidator, MinValueValidator
+import datetime
 
 '''
 def get_pasta():
@@ -24,7 +26,7 @@ class Texto(BaseModel):
     resumo = models.TextField(null=True, blank = True)
     pasta_tematica = models.ForeignKey(PastaTematica, on_delete = models.SET_NULL, null = True, blank = False)
     texto = models.TextField()
-    ano_publicacao = models.PositiveIntegerField(null=True, blank = False)
+    ano_publicacao = models.IntegerField(null=True, blank = False, validators = [MaxValueValidator(datetime.date.today().year), MinValueValidator(2017)])
     user =  models.ForeignKey(User, on_delete = models.SET_NULL, null=True, blank = False)
     curso = models.ForeignKey(Curso, on_delete = models.SET_NULL, null = True, blank = True)
     publico = models.BooleanField(default = False)

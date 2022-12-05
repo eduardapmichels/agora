@@ -44,12 +44,12 @@ def texto_create(request, user_id):
 	if request.method == 'POST':
 		form = TextoForm(request.POST)
 		if form.is_valid():
-			form.user = user
-			form.save()
-			return redirect('a/texto_read', form.id)
+			texto = form.save()
+			return redirect('a:texto_read', texto.id)
 
 		else:
 			context = {
+				'user': user,
 				'form': form,
 				'mensagem': 'Preencha os dados corretamente',
 			}
