@@ -74,5 +74,15 @@ def texto_pub(request,texto_id):
 
 	return redirect('texto_read', texto_id)
 
+@login_required
+def textos_proprios(request,user_id):
+	user = get_object_or_404(User, pk = user_id)
+	textos = Texto.objects.filter(user = user)
+	context = {
+		'textos': textos,
+	}
+	return render(request, 'a/texto_proprio.html', context)
+
+
 def texto_export(request, texto_id):
 	pass

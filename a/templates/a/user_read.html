@@ -32,7 +32,7 @@
 				<div class="col">
 					<table class="table">
 						<tr><td>
-							<a href = "#">Textos</a>
+							<a href = "{% url 'a:textos_proprios' usuario.id %}">Textos</a>
 						</td></tr>
 						{% if usuario|has_role:'professor' %}
 							<tr><td>

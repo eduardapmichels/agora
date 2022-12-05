@@ -1,0 +1,26 @@
+{% extends "menu.html" %}
+{% block content %}
+
+<div><h1>Textos autorais</h1></br></br></br></div>
+
+{% if textos %}
+        <div>
+            <table class="table">
+                <tr>
+                    <th>Título</th>
+                </tr>
+                {% for texto in textos %}
+                    <tr>
+                        <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.titulo}}</a></td>
+                    </tr>
+                {% endfor %}
+                <tr>
+                    + Adicionar texto
+                </tr>
+            </table>
+            </br></br>
+        </div>
+{% else %}
+    <p>Não há nenhum texto cadastrado, ainda :)</p>
+{% endif %}
+{% endblock content %}

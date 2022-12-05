@@ -14,8 +14,16 @@ urlpatterns = [
 	path('perfil/<int:user_id>/change_autor/', views.change_autor, name ='change_autor'),
 	path('perfil/<int:user_id>/change_professor/', views.change_professor, name ='change_professor'),
 
+	#/a/perfil --> links
+	path('perfil/<int:user_id>/textosautorais', views.textos_proprios, name = 'textos_proprios'),
+
 	#/a/assunto_geral/
 	path('assunto_geral/', views.assuntos_pasta_list, name = 'assuntos_pasta_list'),
     path('assunto_geral/<int:pasta_id>/', views.pasta_texto_list, name = 'pasta_texto_list'),
+
+    #/a/textos
     path('texto/<int:texto_id>', views.texto_read, name = 'texto_read')
+
+
+
 ]
