@@ -15,5 +15,5 @@ def pasta_texto_list(request, pasta_id):
 		'textos': textos,
 		'pasta': pasta,
 	}
-	return render(request, 'pasta_texto_list.html', context)
+	return render(request, 'a/pasta_texto_list.html', context)
 

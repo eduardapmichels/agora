@@ -1,7 +1,7 @@
 from django import forms
 from a.models.texto import Texto
 
-class TextoForm(form.ModelForms):
+class TextoForm(forms.ModelForm):
     """Documentação"""
     class Meta:
         """Documentação"""

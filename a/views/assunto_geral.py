@@ -14,4 +14,4 @@ def assuntos_pasta_list(request):
 		'assuntos': assuntos,
 		'pastas': pastas,
 	}
-	return render(request, 'assuntos_pasta_list.html', context)
+	return render(request, 'a/assuntos_pasta_list.html', context)

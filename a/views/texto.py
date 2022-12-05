@@ -14,7 +14,7 @@ def texto_read(request, texto_id):
 		'texto': texto,
 		'comentarios': comentarios
 	}
-	return render(request, 'texto_read.html', context)
+	return render(request, 'a/texto_read.html', context)
 
 def texto_update(request,texto_id):
 	texto = get_object_or_404(Texto, texto_id)
@@ -22,20 +22,20 @@ def texto_update(request,texto_id):
 	if request.method == 'POST':
 		if form.is_valid():
 			form.save()
-			return redirect('texto_read', texto.id)
+			return redirect('a/texto_read', texto.id)
 
 		else:
 			context = {
 				'form': form,
 				'mensagem': 'Preencha os dados corretamente',
 			}
-			return render(request, 'texto_create.html', context)
+			return render(request, 'a/texto_create.html', context)
 
 	else:
 		context = {
 			'form': form,
 		}
-		return render(request, 'texto_create.html', context)
+		return render(request, 'a/texto_create.html', context)
 
 def texto_create(request):
 
@@ -43,21 +43,21 @@ def texto_create(request):
 		form = TextoForm(request.POST)
 		if form.is_valid():
 			form.save()
-			return redirect('texto_read', form.id)
+			return redirect('a/texto_read', form.id)
 
 		else:
 			context = {
 				'form': form,
 				'mensagem': 'Preencha os dados corretamente',
 			}
-			return render(request, 'texto_create.html', context)
+			return render(request, 'a/texto_create.html', context)
 
 	else:
 		form = TextoForm()
 		context = {
 			'form':form,
 		}
-		return render(request,'texto_create.html', context)
+		return render(request,'a/texto_create.html', context)
 
 def texto_delete(request,texto_id):
 	texto = get_object_or_404(Texto, pk = texto_id)
