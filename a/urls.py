@@ -17,5 +17,5 @@ urlpatterns = [
 	#/a/assunto_geral/
 	path('assunto_geral/', views.assuntos_pasta_list, name = 'assuntos_pasta_list'),
     path('assunto_geral/<int:pasta_id>/', views.pasta_texto_list, name = 'pasta_texto_list'),
-    path('assunto_geral/<int:pasta_id>/texto/<int:texto_id>', views.texto_read, name = 'texto_read')
+    path('texto/<int:texto_id>', views.texto_read, name = 'texto_read')
 ]
