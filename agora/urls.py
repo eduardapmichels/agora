@@ -22,8 +22,4 @@ urlpatterns = [
     path('', views.index, name = 'index'),
     path('admin/', admin.site.urls),
     path('a/', include('a.urls')),
-    #Visualização pública
-    path('assunto_geral/', views.assuntos_pasta_list, name = 'assuntos_pasta_list'),
-    path('assunto_geral/<int:pasta_id>/', views.pasta_texto_list, name = 'pasta_texto_list'),
-    path('assunto_geral/<int:pasta_id>/texto/<int:texto_id>', views.texto_read, name = 'texto_read')
 ]
