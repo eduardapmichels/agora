@@ -1,46 +1,70 @@
 {% extends "menu.html" %}
 {% load permission_tags %}
+{% load static %}
 {% block content %}
-<div><h1>{{texto.titulo}}</h1>
-        <h4>{{texto.autor}} | {{texto.ano_publicacao}}</h4>
-            <h4>{{texto.user}} | {{texto.ano_publicacao}}</h4>
-        <h6>{{texto.pasta_tematica.topico}} | {{texto.pasta_tematica.assunto_geral.assunto}}</h6>
-        </br></br></br>
-    </div>
-        <div class="container">
-            {% if texto.resumo == null %}
-                <div class="row"><h3>Resumo</h3>
-                <p>{{texto.resumo}}</p></br></br></div>
-            {% endif %}
-            <div class="row">
-                <h3>Texto</h3>
-                <p style="width = 100 vw">{{texto.texto}}</p></br></br>
-            </div>
+<div class="container">
+    <div id="infotextoread">
+        <div class="row">
+            <h1>{{texto.titulo}}</h1></br>
         </div>
-        <!--To do EXPORTAR por pdf-->
+        <div class="row">
+        {% if texto.curso != None %}
+            <h4>{{texto.user}} | {{texto.ano_publicacao}} | {{texto.curso}}</h4>
+        {% else %}
+            <h4>{{texto.user}} | {{texto.ano_publicacao}}</h4>
+        {% endif %}</br>
+        </div>
+        <div class="row">
+            <h6>{{texto.pasta_tematica.topico}} | {{texto.pasta_tematica.assunto_geral.assunto}}</h6></br>
+            </br></br></br>
+        </div>
+    </div>
+    {% if texto.resumo != None %}
+    <div class="row">
+        <h3>Resumo</h3>
+        <p>{{texto.resumo}}</p></br></br>
+    </div>
+    {% endif %}
+    <div class="row">
+        <h3>Texto</h3>
+        <p style="width = 100 vw">{{texto.texto}}</p>
+        </br></br>
+    </div>
+    <!--To do EXPORTAR por pdf-->
 
-        {% if user.is_authenticated %}
-            {% if user == texto.user or user|has_role:'professor' %}
+    {% if user.is_authenticated %}
+        {% if user == texto.user or user|has_role:'professor' %}
+            <div class="row">
                 {% if texto.publico == False %}
                     <a class="btn btn-outline-dark" href="{% url 'a:texto_pub' user.id texto.id %}" role="button">Publicar</a>
                 {% else %}
                     <a class="btn btn-outline-dark" href="{% url 'a:texto_pub' user.id texto.id %}" role="button">Privar</a>
                 {% endif %}
+            </div>
+            <div class="row">
                 <a class="btn btn-outline-dark" href="{% url 'a:texto_update' user.id texto.id %}" role="button">Editar</a>
+            </div>
+            <div class="row">
                 <a class="btn btn-outline-dark" href="{% url 'a:texto_delete' user.id texto.id %}" role="button">Deletar</a>
-            {% endif %}
+            </div>
+            <div class="row">
+                <p>Avaliação</p>
+            </div>
         {% endif %}
+    {% endif %}
 
-        <div>
-            {% if comentarios %}
-                {% for comentario in comentarios %}
-                    <b><p>{{comentario.user}}: </p></b>
-                    <p>{{comentario.descricao}}</p>
-                {% endfor %}
+    <div id="comentarios">
+        {% if comentarios %}
+            {% for comentario in comentarios %}
+            <div class="row">
+                <b><p>{{comentario.user}}: </p></b>
+                <p>{{comentario.descricao}}</p>
+            </div>
+            {% endfor %}
 
-            {% else %}
-                <p>Não há nenhum comentário para esse texto</p>
-            {% endif %}
-        </div>
-
+        {% else %}
+            <p>Não há nenhum comentário para esse texto</p>
+        {% endif %}
+    </div>
+</div>
 {% endblock content %}
