@@ -1,4 +1,5 @@
 {% extends "menu.html" %}
+{% load permission_tags %}
 {% block content %}
 
 <div><h1>Assuntos Gerais</h1></br></br></br></div>
@@ -23,8 +24,12 @@
             </br></br>
         </div>
     {% endfor %}
-    <p>TO DO: Fazer para criar pasta temática aqui dentro: Necessário que seja professor</p>
-    <a href="{% url 'a:assuntogeral_create' %}">Cadastrar Assunto Geral:</a>
+     {% if user.is_authenticated %}
+        {% if user|has_role:'professor' %}
+        <p>TO DO: Fazer para criar pasta temática aqui dentro: Necessário que seja professor</p>
+        <a href="{% url 'a:assuntogeral_create' %}">Cadastrar Assunto Geral:</a>
+        {% endif %}
+    {% endif %}
     <br><br><br>
 {% else %}
     <p>Não há nenhum assunto cadastrado, ainda :)</p>
