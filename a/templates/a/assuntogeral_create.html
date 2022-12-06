@@ -1,5 +1,5 @@
 {% extends "menu.html" %}
-{% block content}
+{% block content %}
 <div><h1>Assuntos Gerais</h1>
 
 </div>
@@ -7,7 +7,7 @@
 		<h3>{{ mensagem }}</h3>
 	{% else %}
 
-		<form method="post" action=" {%url 'assuntogeral_create' %}">
+		<form method="post" action=" {% url 'a:assuntogeral_create' %}">
 			{% csrf_token %}
 			{{form.as_p}}
 			<input type="submit" value="Cadastrar">

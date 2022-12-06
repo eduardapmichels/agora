@@ -25,10 +25,11 @@ def assuntogeral_create(request):
 		if form.is_valid():
 			form.save()
 			mensagem="Assunto Geral criado com sucesso!"
+			return redirect('a:assuntos_pasta_list')
 		else:
 			context= {
 				'form': form,
-				'mensagem':mensagem
+				'mensagem':mensagem,
 			}
 			return render (request, 'a/assuntogeral_create.html', context)
 

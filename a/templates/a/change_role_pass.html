@@ -2,9 +2,8 @@
 {% load permission_tags %}
 {% load static %}
 {% block content %}
-<h1>Trocar de papel</h1></br></br>
-
 {% if user.is_authenticated %}
+<h1>Trocar de papel</h1></br></br>
 	{% if mensagem %}
 		<p>{{mensagem}}</p>
 	{% endif %}
