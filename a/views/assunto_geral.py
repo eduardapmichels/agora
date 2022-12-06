@@ -17,6 +17,15 @@ def assuntos_pasta_list(request):
 	}
 	return render(request, 'a/assuntos_pasta_list.html', context)
 
+def assunto_geral_delete(request,assunto_id):
+	assuntos= get_object_or_404(AssuntoGeral, pk = assunto_id)
+	assuntos.delete()
+	context={
+
+	}
+	return render(request, 'a/assuntos_pasta_list.html', context)
+
+
 
 def assuntogeral_create(request):
 	mensagem= False
