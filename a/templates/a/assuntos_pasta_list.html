@@ -18,10 +18,13 @@
                         </tr>
                     {% endif %}
                 {% endfor %}
+                <p>TO DO: Fazer para criar pasta temática aqui dentro</p>
             </table>
             </br></br>
         </div>
     {% endfor %}
+    <a href="{% url 'a:assuntogeral_create' %}">Cadastrar Assunto Geral:</a>
+    <br><br><br>
 {% else %}
     <p>Não há nenhum assunto cadastrado, ainda :)</p>
 {% endif %}
