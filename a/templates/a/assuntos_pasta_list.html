@@ -1,5 +1,6 @@
 {% extends "menu.html" %}
 {% block content %}
+
 <div><h1>Assuntos Gerais</h1></br></br></br></div>
 {% if assuntos %}
     {% for assunto in assuntos %}
@@ -18,12 +19,11 @@
                         </tr>
                     {% endif %}
                 {% endfor %}
-                <p>TO DO: Fazer para criar pasta temática aqui dentro</p>
             </table>
             </br></br>
         </div>
-    #TO DO: Necessário que seja professor
     {% endfor %}
+    <p>TO DO: Fazer para criar pasta temática aqui dentro: Necessário que seja professor</p>
     <a href="{% url 'a:assuntogeral_create' %}">Cadastrar Assunto Geral:</a>
     <br><br><br>
 {% else %}
