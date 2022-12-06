@@ -31,7 +31,8 @@
 {% endif %}
 {% if user.is_authenticated %}
         {% if user|has_role:'professor' %}
-        <p>TO DO: Fazer para criar pasta temática aqui dentro: Necessário que seja professor</p>
+        <a href="{% url 'a:pasta_tematica_create' %}">Criar pasta temática</a>
+        </br></br>
         <a href="{% url 'a:assuntogeral_create' %}">Cadastrar Assunto Geral:</a>
         {% endif %}
     {% endif %}

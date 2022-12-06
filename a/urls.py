@@ -26,6 +26,8 @@ urlpatterns = [
 	path('assunto_geral/<int:pasta_id>/', views.pasta_texto_list, name='pasta_texto_list'),
 	path('assunto_geral/create/', views.assuntogeral_create, name="assuntogeral_create"),
 
+	# /a/pasta_tematica/
+	path('pasta_tematica/create/', views.pasta_tematica_create, name="pasta_tematica_create"),
 	# /a/textos
 	path('texto/<int:texto_id>/', views.texto_read, name='texto_read')
 ]

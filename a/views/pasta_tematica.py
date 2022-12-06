@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from a.models.assunto_geral import AssuntoGeral
 from a.models.pasta_tematica import PastaTematica
 from a.models.texto import Texto
+from a.forms.pasta_tematica_form import PastaTematicaForm
 
 
 def pasta_texto_list(request, pasta_id):
@@ -16,4 +17,26 @@ def pasta_texto_list(request, pasta_id):
 		'pasta': pasta,
 	}
 	return render(request, 'a/pasta_texto_list.html', context)
+
+def pasta_tematica_create(request):
+	mensagem = False
+	if request.method == 'POST':
+		form = PastaTematicaForm(request.POST)
+		if form.is_valid():
+			form.save()
+			mensagem = "Pasta temática criada com sucesso!"
+			return redirect('a:assuntos_pasta_list')
+		else:
+			context = {
+				'form': form,
+				'mensagem': mensagem,
+			}
+			return render(request, 'a/pasta_tematica_create.html', context)
+
+	else:
+		form = PastaTematicaForm()
+		context = {
+			'form': form,
+		}
+		return render(request, 'a/pasta_tematica_create.html', context)
 
