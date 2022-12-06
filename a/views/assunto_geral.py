@@ -4,6 +4,7 @@ from rolepermissions.decorators import has_role_decorator, has_permission_decora
 from django.contrib.auth.models import User
 from a.models.assunto_geral import AssuntoGeral
 from a.models.pasta_tematica import PastaTematica
+from a.forms.assuntogeral_form import AssuntoGeralForm
 
 
 def assuntos_pasta_list(request):
@@ -15,3 +16,19 @@ def assuntos_pasta_list(request):
 		'pastas': pastas,
 	}
 	return render(request, 'a/assuntos_pasta_list.html', context)
+
+
+def assuntogeral_create(request):
+	mensagem= False
+	if request.method == 'POST':
+		form=AssuntoGeralForm(request.POST)
+		if form.is_valid():
+			form.save()
+			mensagem="Assunto Geral criado com sucesso!"
+		else:
+			context= {
+				'form': form,
+				'mensagem':mensagem
+			}
+			return render (request, 'a/assuntogeral_create.html', context)
+
