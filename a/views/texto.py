@@ -17,8 +17,8 @@ def texto_read(request, texto_id):
 	return render(request, 'a/texto_read.html', context)
 
 @login_required
-def texto_update(request,texto_id):
-	texto = get_object_or_404(Texto, texto_id)
+def texto_update(request,user_id,texto_id):
+	texto = get_object_or_404(Texto, pk = texto_id)
 	form = TextoForm(request.POST, instance=texto)
 	if request.method == 'POST':
 		if form.is_valid():
@@ -44,12 +44,12 @@ def texto_create(request, user_id):
 	if request.method == 'POST':
 		form = TextoForm(request.POST)
 		if form.is_valid():
-			form.user = user
-			form.save()
-			return redirect('a/texto_read', form.id)
+			texto = form.save()
+			return redirect('a:texto_read', texto.id)
 
 		else:
 			context = {
+				'user': user,
 				'form': form,
 				'mensagem': 'Preencha os dados corretamente',
 			}
@@ -63,14 +63,14 @@ def texto_create(request, user_id):
 		return render(request,'a/texto_create.html', context)
 
 @login_required
-def texto_delete(request,texto_id):
+def texto_delete(request,user_id,texto_id):
 	texto = get_object_or_404(Texto, pk = texto_id)
 	pasta = texto.pasta_tematica
 	texto.delete()
-	return redirect('a:pasta_texto_list', pasta.id)
+	return redirect('a:textos_proprios', user_id)
 
 @login_required
-def texto_pub(request,texto_id):
+def texto_pub(request,user_id,texto_id):
 	texto = get_object_or_404(Texto, pk=texto_id)
 	if texto.publico==True:
 		texto.publico=False

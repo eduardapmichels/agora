@@ -17,6 +17,9 @@ urlpatterns = [
 	# /a/perfil --> links
 	path('perfil/<int:user_id>/texto/', views.textos_proprios, name='textos_proprios'),
 	path('perfil/<int:user_id>/texto/create/', views.texto_create, name='texto_create'),
+	path('perfil/<int:user_id>/texto/<int:texto_id>/publicar/', views.texto_pub, name='texto_pub'),
+	path('perfil/<int:user_id>/texto/<int:texto_id>/update/', views.texto_update, name='texto_update'),
+	path('perfil/<int:user_id>/texto/<int:texto_id>/delete/', views.texto_delete, name='texto_delete'),
 
 	# /a/assunto_geral/
 	path('assunto_geral/', views.assuntos_pasta_list, name='assuntos_pasta_list'),

@@ -21,9 +21,13 @@
 
         {% if user.is_authenticated %}
             {% if user == texto.user or user|has_role:'professor' %}
-                <a class="btn btn-outline-dark" href="#" role="button">Publicar</a>
-                <a class="btn btn-outline-dark" href="#" role="button">Editar</a>
-                <a class="btn btn-outline-dark" href="#" role="button">Deletar</a>
+                {% if texto.publico == False %}
+                    <a class="btn btn-outline-dark" href="{% url 'a:texto_pub' user.id texto.id %}" role="button">Publicar</a>
+                {% else %}
+                    <a class="btn btn-outline-dark" href="{% url 'a:texto_pub' user.id texto.id %}" role="button">Privar</a>
+                {% endif %}
+                <a class="btn btn-outline-dark" href="{% url 'a:texto_update' user.id texto.id %}" role="button">Editar</a>
+                <a class="btn btn-outline-dark" href="{% url 'a:texto_delete' user.id texto.id %}" role="button">Deletar</a>
             {% endif %}
         {% endif %}
 
