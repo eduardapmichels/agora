@@ -5,8 +5,9 @@ from django.contrib.auth.models import User
 
 class Comentario(BaseModel):
     """Container para pastas específicas"""
-    descricao = models.ForeignKey(Texto, on_delete = models.CASCADE)
+    texto = models.ForeignKey(Texto, on_delete = models.CASCADE)
     user = models.ForeignKey(User, on_delete = models.CASCADE, null = True, blank = False)
+    descricao = models.TextField()
 
     class Meta():
         """É possível criar objetos AssuntoGeral"""

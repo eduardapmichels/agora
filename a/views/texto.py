@@ -5,14 +5,17 @@ from django.contrib.auth.models import User
 from a.forms.texto_form import TextoForm
 from a.models.texto import Texto
 from a.models.comentario import  Comentario
+from a.models.avaliacao import Avaliacao
 
 
 def texto_read(request, texto_id):
 	texto = get_object_or_404(Texto, pk = texto_id)
-	comentarios = Comentario.objects.filter(descricao = texto)
+	comentarios = Comentario.objects.filter(texto = texto)
+	avaliacao = Avaliacao.objects.filter(texto = texto)
 	context = {
 		'texto': texto,
-		'comentarios': comentarios
+		'comentarios': comentarios,
+		'avaliacao':avaliacao
 	}
 	return render(request, 'a/texto_read.html', context)
 
