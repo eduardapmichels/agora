@@ -3,7 +3,7 @@ from a.models.texto import Texto
 from a.models.curso import Curso
 from a.models.pasta_tematica import PastaTematica
 
-class TextoForm(forms.Form):
+class TextoForm(forms.ModelForm):
     """Documentação"""
     class Meta:
         model = Texto
