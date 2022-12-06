@@ -59,6 +59,7 @@
                 <div class="row">
                     <p><b>Comentário:</b>{{avaliacao.comentario}}</p>
                 </div>
+            {% endif %}
         {% endif %}
     {% endif %}
 
@@ -70,7 +71,6 @@
                 <p>{{comentario.descricao}}</p>
             </div>
             {% endfor %}
-
         {% else %}
             <p>Não há nenhum comentário para esse texto</p>
         {% endif %}
