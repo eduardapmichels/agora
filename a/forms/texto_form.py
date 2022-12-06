@@ -6,9 +6,9 @@ from a.models.pasta_tematica import PastaTematica
 class TextoForm(forms.Form):
     """Documentação"""
     titulo = forms.CharField(max_length=200)
-    resumo = forms.TextField(null=True, blank=True)
-    pasta_tematica = forms.ModelChoiceField (PastaTematica, null=True, blank=False)
-    texto = forms.TextField()
-    ano_publicacao = forms.PositiveIntegerField(null=True, blank=False)
-    curso = forms.ModelChoiceField (Curso, null=True, blank=True)
-    publico = forms.BooleanField(default=False)
+    resumo = forms.CharField(required = False)
+    pasta_tematica = forms.ModelChoiceField(queryset = PastaTematica.objects.all(), required = True)
+    texto = forms.CharField(required = True)
+    ano_publicacao = forms.IntegerField(required = True)
+    curso = forms.ModelChoiceField (queryset = Curso.objects.all(), required = False)
+    publico = forms.BooleanField()
