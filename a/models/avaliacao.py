@@ -7,7 +7,7 @@ class Avaliacao(BaseModel):
     """Avaliação"""
     texto = models.OneToOneField(Texto, on_delete = models.CASCADE)
     nota = models.FloatField(validators = [MinValueValidator(0.0), MaxValueValidator(10.0)])
-    comentario = models.TextField()
+    comentario = models.TextField(null = True, blank = True)
 
     class Meta():
         """É possível criar objetos AssuntoGeral"""

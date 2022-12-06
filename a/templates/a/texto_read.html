@@ -47,9 +47,18 @@
             <div class="row">
                 <a class="btn btn-outline-dark" href="{% url 'a:texto_delete' user.id texto.id %}" role="button">Deletar</a>
             </div>
-            <div class="row">
-            </br></br></br><p>Avaliação</p>
-            </div>
+            {% if avaliacao %}
+                <div class="row">
+                    </br>
+                    <h4>Avaliação</h4>
+                </div>
+                <div class="row">
+                    <p><b>Nota: </b>{{avaliacao.nota}}</p>
+                </div>
+            {% else %}
+                <div class="row">
+                    <p><b>Comentário:</b>{{avaliacao.comentario}}</p>
+                </div>
         {% endif %}
     {% endif %}
 
