@@ -7,6 +7,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 import datetime
 
 '''
+
 def get_pasta():
     try:
         pasta = PastaTematica.objects.get(topico = 'Pasta Tematica não definida')
