@@ -32,3 +32,9 @@ def assuntogeral_create(request):
 			}
 			return render (request, 'a/assuntogeral_create.html', context)
 
+	else:
+		form = AssuntoGeralForm()
+		context = {
+			'form':form,
+		}
+		return render(request, 'a/assuntogeral_create.html', context)
