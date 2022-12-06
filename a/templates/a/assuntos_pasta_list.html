@@ -21,8 +21,11 @@
                     {% endif %}
                 {% endfor %}
             </table>
+            <br>
+    <p type="button">Adicionar pasta temática</p>
             </br></br>
         </div>
+
     {% endfor %}
      {% if user.is_authenticated %}
         {% if user|has_role:'professor' %}
