@@ -3,24 +3,26 @@
 
 <div><h1>Textos autorais</h1></br></br></br></div>
 
-{% if textos %}
-        <div>
-            <table class="table">
+
+<div>
+    <table class="table">
+        <tr>
+            <th>Título</th>
+        </tr>
+        {% if textos %}
+            {% for texto in textos %}
                 <tr>
-                    <th>Título</th>
+                    <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.titulo}}</a></td>
                 </tr>
-                {% for texto in textos %}
-                    <tr>
-                        <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.titulo}}</a></td>
-                    </tr>
-                {% endfor %}
-                <tr>
-                    <td><a href="{% url 'a:texto_create' user.id %}">+ Adicionar texto</a></td>
-                </tr>
-            </table>
-            </br></br>
-        </div>
-{% else %}
-    <p>Não há nenhum texto cadastrado, ainda :)</p>
-{% endif %}
+            {% endfor %}
+        {% else %}
+            <tr><td>Não há nenhum texto cadastrado, ainda :)</td></tr>
+        {% endif %}
+        <tr>
+            <td><a href="{% url 'a:texto_create' user.id %}">+ Adicionar texto</a></td>
+        </tr>
+    </table>
+    </br></br>
+</div>
+
 {% endblock content %}
