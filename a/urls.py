@@ -8,6 +8,7 @@ urlpatterns = [
 	path('cadastro/', views.user_create, name='user_create'),
 	path('login/', views.user_login, name='user_login'),
 	path('perfil/<int:user_id>/logout/', views.user_logout, name='user_logout'),
+	path('perfil/<int:user_id/user_update', views.user_update, name='user_update'),
 
 	# /a/perfil
 	path('perfil/<int:user_id>/', views.user_read, name='user_read'),

@@ -12,7 +12,7 @@ def user_read(request, user_id):
 	usuario = get_object_or_404(Usuario, pk = user_id)
 	if request.user == user:
 		context = {
-			'usuario':usuario,
+			'usuario': usuario,
 			'user':user
 		}
 		return render(request, 'a/user_read.html', context)

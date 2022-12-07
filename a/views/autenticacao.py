@@ -91,3 +91,15 @@ def user_logout(request, user_id):
 	user = get_object_or_404(User, pk = user_id)
 	logout(request)
 	return redirect('index')
+
+@login_required
+def user_update(requeste,user_id):
+	user= get_object_or_404(User, pk=user_id)
+	if request.method == "POST":
+		form = UsuarioForm(user)
+		if form.is_valid():
+			form.save()
+		context={
+
+		}
+		return render(request, 'a/user_update.html', context)
