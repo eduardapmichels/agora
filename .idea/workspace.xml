@@ -4,12 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Usuario list no perfil">
+    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Verifiquei se o usuario que estava pedindo era o mesmo sobre quem estava referenciando na url --&gt; arrumado problemas de segurança, eu acho">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_read.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/user_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/templates/a/user_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_read.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/comentarios.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/comentarios.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/views/perfil.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/perfil.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/views/texto.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/texto.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
@@ -105,7 +103,14 @@
       <option name="project" value="LOCAL" />
       <updated>1670428899248</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Verifiquei se o usuario que estava pedindo era o mesmo sobre quem estava referenciando na url --&gt; arrumado problemas de segurança, eu acho">
+      <created>1670431849544</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1670431849544</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -114,7 +119,8 @@
     <MESSAGE value="Create e delete para avaliacao, read: texto_read.html" />
     <MESSAGE value="Create, delete, update e list para curso --&gt; tem que arrumar os updates" />
     <MESSAGE value="Usuario list no perfil" />
-    <option name="LAST_COMMIT_MESSAGE" value="Usuario list no perfil" />
+    <MESSAGE value="Verifiquei se o usuario que estava pedindo era o mesmo sobre quem estava referenciando na url --&gt; arrumado problemas de segurança, eu acho" />
+    <option name="LAST_COMMIT_MESSAGE" value="Verifiquei se o usuario que estava pedindo era o mesmo sobre quem estava referenciando na url --&gt; arrumado problemas de segurança, eu acho" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -1,7 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from a.models.usuario import Usuario
-from rolepermissions.roles import assign_role
 from rolepermissions.decorators import has_role_decorator, has_permission_decorator
 from rolepermissions.roles import assign_role
 from django.contrib.auth.models import User
@@ -9,10 +8,12 @@ from a.forms.change_role_pass import ChangeRolePassForm
 
 @login_required
 def user_read(request, user_id):
-	usuario = get_object_or_404(User, pk = user_id)
-	if request.user == usuario:
+	user = get_object_or_404(User, pk = user_id)
+	usuario = get_object_or_404(Usuario, pk = user_id)
+	if request.user == user:
 		context = {
-			'usuario':usuario
+			'usuario':usuario,
+			'user':user
 		}
 		return render(request, 'a/user_read.html', context)
 	else:

@@ -89,7 +89,7 @@ def texto_delete(request,user_id,texto_id):
 
 @has_role_decorator('autor')
 def texto_pub(request,user_id,texto_id):
-	user = get_object_or_404(user_id)
+	user = get_object_or_404(User, pk = user_id)
 	if request.user == user:
 		texto = get_object_or_404(Texto, pk=texto_id)
 		if texto.publico==True:

@@ -7,35 +7,36 @@
 		<div class = "row">
 			<div class="col">
 				<div class="card" style="width: auto;">
-					<img src="{{usuario.foto}}" class="card-img-top" alt="foto de perfil">
+					<img src="{{user.foto}}" class="card-img-top" alt="foto de perfil">
 					<div class="card-body">
-						<h5 class="card-title">{{usuario.first_name}} {{usuario.last_name}}</h5>
+						<h5 class="card-title">{{user.first_name}} {{user.last_name}}</h5>
 					</div>
 					<ul class="list-group list-group-flush">
-						<li class="list-group-item">{{usuario.email}}</li>
+						<li class="list-group-item">{{user.email}}</li>
 						<li class="list-group-item">{{usuario.cpf}}</li>
+						<li class="list-group-item">{{usuario.lattes}}</li>
 					</ul>
 					<div class="card-body">
-						{% if usuario|has_role:'professor' %}
-							<a href="#">Professores</a>
-						{% elif usuario|has_role:'autor' %}
-							<a href="{% url 'a:change_professor' usuario.id%}" class="card-link">Quer ser um professor?</a>
-						{% elif usuario|has_role:'usuario' %}
-							<a href="{% url 'a:change_autor' usuario.id%}" class="card-link">Quer ser um autor?</a>
+						{% if user|has_role:'professor' %}
+							<a class="card-link">Professor</a>
+						{% elif user|has_role:'autor' %}
+							<a href="{% url 'a:change_professor' user.id%}" class="card-link">Quer ser um professor?</a>
+						{% elif user|has_role:'usuario' %}
+							<a href="{% url 'a:change_autor' user.id%}" class="card-link">Quer ser um autor?</a>
 						{% endif %}
 						<a href="#" class="card-link">Atualizar</a>
-						<a href="#" class="card-link">Deletar</a>
-						<a href="{% url 'a:user_logout' usuario.id %}" class="card-link">Log out</a>
+						<a href="{% url 'a:user_delete' user.id %}" class="card-link">Deletar</a>
+						<a href="{% url 'a:user_logout' user.id %}" class="card-link">Log out</a>
 					</div>
 				</div>
 			</div>
-			{% if usuario|has_role:'autor' %}
+			{% if user|has_role:'autor' %}
 				<div class="col">
 					<table class="table">
 						<tr><td>
-							<a href = "{% url 'a:textos_proprios' usuario.id %}">Textos</a>
+							<a href = "{% url 'a:textos_proprios' user.id %}">Textos</a>
 						</td></tr>
-						{% if usuario|has_role:'professor' %}
+						{% if user|has_role:'professor' %}
 							<tr><td>
 								<a href = "{% url 'a:user_list' %}">Usuários</a>
 							</td></tr>
