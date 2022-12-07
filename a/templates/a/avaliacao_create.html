@@ -1,0 +1,13 @@
+{% extends 'menu.html' %}
+{% block content %}
+<div>
+	<h1>Avaliação do texto '{{texto}}'</h1></br>
+    <h4>{{texto.autor}}</h4>
+</br></br>
+</div>
+	<form action="{% url 'a:avaliacao_create' texto.id %}" method="POST">
+		{%csrf_token%}
+		{{form_avaliacao.as_p}}
+		<input type = 'submit' value="Publicar" class="btn btn-light"></button>
+	</form>
+{% endblock content %}

@@ -1,20 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Comentário feito e aparece no texto_read.html">
-      <change beforePath="$PROJECT_DIR$/a/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0002_assuntogeral_curso_pastatematica_alter_usuario_cpf_and_more.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0003_remove_comentario_texto_comentario_user_texto_curso_and_more.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0004_texto_publico.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0005_alter_texto_curso.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0006_alter_texto_ano_publicacao.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0007_comentario_texto_alter_avaliacao_comentario_and_more.py" beforeDir="false" />
+    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="DB arrumada (?)">
+      <change afterPath="$PROJECT_DIR$/a/forms/avaliacao_form.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/a/templates/a/avaliacao_create.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/a/views/avaliacao.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_read.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/views/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/views/texto.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/texto.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+        <option value="HTML File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="PUSH_AUTO_UPDATE" value="true" />
@@ -28,12 +40,13 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true"
   }
-}</component>
+}]]></component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -50,11 +63,19 @@
       <option name="project" value="LOCAL" />
       <updated>1670416904804</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="DB arrumada (?)">
+      <created>1670417272942</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1670417272942</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Comentário feito e aparece no texto_read.html" />
-    <option name="LAST_COMMIT_MESSAGE" value="Comentário feito e aparece no texto_read.html" />
+    <MESSAGE value="DB arrumada (?)" />
+    <option name="LAST_COMMIT_MESSAGE" value="DB arrumada (?)" />
   </component>
 </project>

@@ -62,9 +62,16 @@
                     {% if avaliacao %}
                         <h4>Avaliação</h4>
                         <p><b>Nota: </b>{{avaliacao.nota}}</p>
-                        <p><b>Comentário:</b>{{avaliacao.comentario}}</p>
+                        <p><b>Comentário:</b> {{avaliacao.comentario}}</p>
+                        {% if user|has_role:'professor' %}
+                            <a class="btn btn-light" href="{% url 'a:avaliacao_delete' texto.id avaliacao.id %}">- Deletar avaliação</a>
+                        {% endif %}
                     {% else %}
-                    <p>Esse texto ainda não foi avaliado.</p>
+                    </br>
+                        <p>Esse texto ainda não foi avaliado.</p>
+                        {% if user|has_role:'professor' %}
+                                <a class="btn btn-light" href="{% url 'a:avaliacao_create' texto.id %}">+ Adicionar avaliação</a>
+                        {% endif %}
                     {% endif %}
                 </div>
             {% endif %}

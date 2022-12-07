@@ -1,0 +1,31 @@
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from rolepermissions.decorators import has_role_decorator, has_permission_decorator
+from a.models.texto import Texto
+from a.models.avaliacao import Avaliacao
+from a.forms.avaliacao_form import AvaliacaoForm
+
+
+@has_role_decorator('professor')
+def avaliacao_create(request, texto_id):
+    texto = get_object_or_404(Texto, pk = texto_id)
+    if request.method == 'POST':
+        form = AvaliacaoForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('a:texto_read', texto.id)
+
+        else:
+            context = {'texto': texto,'form_avaliacao': form}
+            return render(request, 'a/avaliacao_create.html', context)
+
+    else:
+        form = AvaliacaoForm()
+        context = {'texto': texto,'form_avaliacao': form}
+        return render(request,'a/avaliacao_create.html', context)
+
+@has_role_decorator('professor')
+def avaliacao_delete(request,texto_id,avaliacao_id):
+    avaliacao = get_object_or_404(Avaliacao, pk = avaliacao_id)
+    avaliacao.delete()
+    return redirect('a:texto_read', texto_id)

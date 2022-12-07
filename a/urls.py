@@ -33,4 +33,6 @@ urlpatterns = [
 	path('texto/<int:texto_id>/', views.texto_read, name='texto_read'),
 	path('texto/<int:texto_id>/comentar/<int:user_id>/', views.comentario_create, name='comentario_create'),
 	path('texto/<int:texto_id>/deletar_comentario/<int:comentario_id>/', views.comentario_delete, name='comentario_delete'),
+	path('texto/<int:texto_id>/avaliar', views.avaliacao_create, name = 'avaliacao_create'),
+	path('texto/<int:texto_id>/deletar_avaliacao/<int:avaliacao_id>/', views.avaliacao_delete, name = 'avaliacao_delete')
 ]
