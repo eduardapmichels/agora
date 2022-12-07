@@ -1,0 +1,28 @@
+Index: a/forms/texto_form.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>from django import forms\r\nfrom a.models.texto import Texto\r\nfrom a.models.curso import Curso\r\nfrom a.models.pasta_tematica import PastaTematica\r\n\r\nclass TextoForm(forms.Form):\r\n    \"\"\"Documentação\"\"\"\r\n    titulo = forms.CharField(max_length=200)\r\n    resumo = forms.TextField(null=True, blank=True)\r\n    pasta_tematica = forms.ModelChoiceField (PastaTematica, null=True, blank=False)\r\n    texto = forms.TextField()\r\n    ano_publicacao = forms.PositiveIntegerField(null=True, blank=False)\r\n    curso = forms.ModelChoiceField (Curso, null=True, blank=True)\r\n    publico = forms.BooleanField(default=False)
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/a/forms/texto_form.py b/a/forms/texto_form.py
+--- a/a/forms/texto_form.py	(revision e3945d29da6d70f423670bc9db0da5daa4c4f10b)
++++ b/a/forms/texto_form.py	(date 1670330498638)
+@@ -6,9 +6,9 @@
+ class TextoForm(forms.Form):
+     """Documentação"""
+     titulo = forms.CharField(max_length=200)
+-    resumo = forms.TextField(null=True, blank=True)
+-    pasta_tematica = forms.ModelChoiceField (PastaTematica, null=True, blank=False)
+-    texto = forms.TextField()
+-    ano_publicacao = forms.PositiveIntegerField(null=True, blank=False)
+-    curso = forms.ModelChoiceField (Curso, null=True, blank=True)
+-    publico = forms.BooleanField(default=False)
+\ No newline at end of file
++    #resumo = forms.TextField(null=True, blank=True)
++    #pasta_tematica = forms.ModelChoiceField (PastaTematica, null=True, blank=False)
++    #texto = forms.TextField()
++    #ano_publicacao = forms.PositiveIntegerField(null=True, blank=False)
++    #curso = forms.ModelChoiceField (Curso, null=True, blank=True)
++    #publico = forms.BooleanField(default=False)
+\ No newline at end of file
