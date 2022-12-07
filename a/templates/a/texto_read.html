@@ -95,7 +95,7 @@
                             <td>
                                 {% if user.is_authenticated %}
                                     {% if comentario.user == user or texto.user == user or user|has_role:'professor'%}
-                                        <a class="btn btn-light" href="{% url 'a:comentario_delete' texto.id comentario.id %}"> - Deletar comentário</a>
+                                        <a class="btn btn-light" href="{% url 'a:comentario_delete' texto.id user.id comentario.id %}"> - Deletar comentário</a>
                                     {% endif %}
                                 {% endif %}
                             </td>
@@ -108,7 +108,7 @@
             {% endif %}
 
             {% if user.is_authenticated %}
-                <a class="btn btn-light" href="{% url 'a:comentario_create' texto.id user.id%}"> + Adicionar comentario</a>
+                <a class="btn btn-light" href="{% url 'a:comentario_create' texto.id user.id %}"> + Adicionar comentario</a>
             {% endif %}
         </div>
     </div>

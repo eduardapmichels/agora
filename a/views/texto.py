@@ -21,33 +21,35 @@ def texto_read(request, texto_id):
 	}
 	return render(request, 'a/texto_read.html', context)
 
-@login_required
+
 @has_role_decorator('autor')
 def texto_update(request,user_id,texto_id):
 	user = get_object_or_404(User, pk = user_id)
-	texto = get_object_or_404(Texto, pk = texto_id)
-	form = TextoForm(request.POST, instance=texto)
-	if request.method == 'POST':
-		if form.is_valid():
-			form.save()
-			return redirect('a/texto_read', texto.id)
+	if request.user == user or has_role(request.user, ['professor']):
+		texto = get_object_or_404(Texto, pk = texto_id)
+		form = TextoForm(request.POST, instance=texto)
+		if request.method == 'POST':
+			if form.is_valid():
+				form.save()
+				return redirect('a/texto_read', texto.id)
+
+			else:
+				context = {
+					'form': form,
+					'mensagem': 'Preencha os dados corretamente',
+					'user':user
+				}
+				return render(request, 'a/texto_create.html', context)
 
 		else:
 			context = {
 				'form': form,
-				'mensagem': 'Preencha os dados corretamente',
-				'user':user
 			}
 			return render(request, 'a/texto_create.html', context)
-
 	else:
-		context = {
-			'form': form,
-		}
-		return render(request, 'a/texto_create.html', context)
+		return redirect('index')
 
 
-@login_required
 @has_role_decorator('autor')
 def texto_create(request, user_id):
 	user = get_object_or_404(User, pk = user_id)
@@ -75,34 +77,44 @@ def texto_create(request, user_id):
 @login_required
 @has_role_decorator('autor')
 def texto_delete(request,user_id,texto_id):
-	texto = get_object_or_404(Texto, pk = texto_id)
-	pasta = texto.pasta_tematica
-	texto.delete()
-	return redirect('a:textos_proprios', user_id)
+	user = get_object_or_404(User, pk = texto_id)
+	if request.user == user:
+		texto = get_object_or_404(Texto, pk = texto_id)
+		pasta = texto.pasta_tematica
+		texto.delete()
+		return redirect('a:textos_proprios', user_id)
+	else:
+		return redirect('index')
 
-@login_required
+
 @has_role_decorator('autor')
 def texto_pub(request,user_id,texto_id):
-	texto = get_object_or_404(Texto, pk=texto_id)
-	if texto.publico==True:
-		texto.publico=False
-		texto.save()
+	user = get_object_or_404(user_id)
+	if request.user == user:
+		texto = get_object_or_404(Texto, pk=texto_id)
+		if texto.publico==True:
+			texto.publico=False
+			texto.save()
+		else:
+			texto.publico=True
+			texto.save()
+		return redirect('a:texto_read', texto_id)
 	else:
-		texto.publico=True
-		texto.save()
+		return redirect('index')
 
-	return redirect('a:texto_read', texto_id)
 
-@login_required
 @has_role_decorator('autor')
 def textos_proprios(request,user_id):
 	user = get_object_or_404(User, pk = user_id)
-	textos = Texto.objects.filter(user = user)
-	context = {
-		'textos': textos,
-		'user': user,
-	}
-	return render(request, 'a/texto_proprio.html', context)
+	if request.user == user:
+		textos = Texto.objects.filter(user = user)
+		context = {
+			'textos': textos,
+			'user': user,
+		}
+		return render(request, 'a/texto_proprio.html', context)
+	else:
+		return redirect('index')
 
 
 def texto_export(request, texto_id):

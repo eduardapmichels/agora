@@ -20,8 +20,10 @@ urlpatterns = [
 	path('perfil/<int:user_id>/texto/<int:texto_id>/publicar/', views.texto_pub, name='texto_pub'),
 	path('perfil/<int:user_id>/texto/<int:texto_id>/update/', views.texto_update, name='texto_update'),
 	path('perfil/<int:user_id>/texto/<int:texto_id>/delete/', views.texto_delete, name='texto_delete'),
+
+	#/a/usuarios
 	path('usuarios/', views.user_list, name = 'user_list'),
-	path('usuarios/delete/<int:user_id>/', views.user_delete, name = 'user_delete'),
+	path('usuarios/delete/<int:user_id>/', views.user_delete_prof, name = 'user_delete_prof'),
 
 	# /a/assunto_geral/
 	path('assunto_geral/', views.assuntos_pasta_list, name='assuntos_pasta_list'),
@@ -34,7 +36,7 @@ urlpatterns = [
 	# /a/textos
 	path('texto/<int:texto_id>/', views.texto_read, name='texto_read'),
 	path('texto/<int:texto_id>/comentar/<int:user_id>/', views.comentario_create, name='comentario_create'),
-	path('texto/<int:texto_id>/deletar_comentario/<int:comentario_id>/', views.comentario_delete, name='comentario_delete'),
+	path('texto/<int:texto_id>/deletar_comentario/<int:user_id>/<int:comentario_id>/', views.comentario_delete, name='comentario_delete'),
 	path('texto/<int:texto_id>/avaliar', views.avaliacao_create, name = 'avaliacao_create'),
 	path('texto/<int:texto_id>/deletar_avaliacao/<int:avaliacao_id>/', views.avaliacao_delete, name = 'avaliacao_delete'),
 
