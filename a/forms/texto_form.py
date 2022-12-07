@@ -1,7 +1,7 @@
-from django import forms
 from a.models.texto import Texto
 from a.models.curso import Curso
 from a.models.pasta_tematica import PastaTematica
+from django import forms
 
 class TextoForm(forms.ModelForm):
     """Documentação"""
