@@ -5,3 +5,4 @@ from .pasta_tematica import *
 from .texto import *
 from .comentarios import *
 from .avaliacao import *
+from .curso import *

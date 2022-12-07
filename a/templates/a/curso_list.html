@@ -1,0 +1,35 @@
+{% extends "menu.html" %}
+{% block content %}
+{% load permission_tags %}
+
+{% if user|has_role:'professor' %}
+    <div><h1>Cursos</h1></br></br></br></div>
+
+            <div>
+                <table class="table">
+                    <tr>
+                        <th>Curso</th>
+                        <th>Nível</th>
+                        <th>Ações</th>
+                    </tr>
+                    {% if cursos %}
+                        {% for curso in cursos %}
+                            <tr>
+                                <td>{{curso.curso}}</td>
+                                <td>{{curso.nivel}}</td>
+                                <td>
+                                    <a href="{% url 'a:curso_update' curso.id %}" class="btn btn-light">Editar</a>
+                                    <a href="{% url 'a:curso_delete' curso.id %}" class="btn btn-light">Deletar</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                    <tr><td colspan="3">Não há nenhum curso cadastrado, ainda :)</td></tr>
+                    {% endif %}
+                    <tr>
+                        <td colspan="3"><a href="{% url 'a:curso_create' %}">+ Adicionar curso</a></td>
+                    </tr>
+                </table>
+            </div>
+{% endif %}
+{% endblock content %}
