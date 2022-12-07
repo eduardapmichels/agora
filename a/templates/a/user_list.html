@@ -1,0 +1,33 @@
+{% extends "menu.html" %}
+{% block content %}
+{% load permission_tags %}
+
+{% if user|has_role:'professor' %}
+    <div><h1>Usuários</h1></br></br></br></div>
+
+            <div>
+                <table class="table">
+                    <tr>
+                        <th>Nome</th>
+                        <th>Sobrenome</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Papel</th>
+                        <th>Ações</th>
+                    </tr>
+                    {% for usuario in usuarios %}
+                        <tr>
+                            <td>{{usuario.first_name}}</td>
+                            <td>{{usuario.last_name}}</td>
+                            <td>{{usuario.username}}</td>
+                            <td>{{usuario.email}}</td>
+                            <td>Role</td>
+                            <td>
+                                <a href="{% url 'a:user_delete' usuario.id %}" class="btn btn-light">Deletar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+{% endif %}
+{% endblock content %}

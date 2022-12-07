@@ -4,15 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Create e delete para avaliacao, read: texto_read.html">
-      <change afterPath="$PROJECT_DIR$/a/forms/curso_form.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/a/templates/a/curso_create.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/a/templates/a/curso_list.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/a/views/curso.py" afterDir="false" />
+    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Create, delete, update e list para curso --&gt; tem que arrumar os updates">
+      <change afterPath="$PROJECT_DIR$/a/templates/a/user_list.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/templates/a/user_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_read.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/views/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/views/perfil.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/perfil.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -41,13 +39,13 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -85,13 +83,21 @@
       <option name="project" value="LOCAL" />
       <updated>1670421115975</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Create, delete, update e list para curso --&gt; tem que arrumar os updates">
+      <created>1670423874907</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1670423874907</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Comentário feito e aparece no texto_read.html" />
     <MESSAGE value="DB arrumada (?)" />
     <MESSAGE value="Create e delete para avaliacao, read: texto_read.html" />
-    <option name="LAST_COMMIT_MESSAGE" value="Create e delete para avaliacao, read: texto_read.html" />
+    <MESSAGE value="Create, delete, update e list para curso --&gt; tem que arrumar os updates" />
+    <option name="LAST_COMMIT_MESSAGE" value="Create, delete, update e list para curso --&gt; tem que arrumar os updates" />
   </component>
 </project>

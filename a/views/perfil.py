@@ -15,6 +15,20 @@ def user_read(request, user_id):
 	}
 	return render(request, 'a/user_read.html', context)
 
+
+def user_list(request):
+	usuarios = User.objects.all()
+	usuarios = User.objects.all()
+	context = {
+		'usuarios':usuarios,
+	}
+	return render(request, 'a/user_list.html', context)
+
+def user_delete(request, user_id):
+	user = get_object_or_404(User, pk = user_id)
+	user.delete()
+	return redirect('a:user_list')
+
 @has_role_decorator('usuario')
 def change_autor(request, user_id):
 	usuario = get_object_or_404(User, pk = user_id)

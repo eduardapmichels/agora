@@ -20,6 +20,8 @@ urlpatterns = [
 	path('perfil/<int:user_id>/texto/<int:texto_id>/publicar/', views.texto_pub, name='texto_pub'),
 	path('perfil/<int:user_id>/texto/<int:texto_id>/update/', views.texto_update, name='texto_update'),
 	path('perfil/<int:user_id>/texto/<int:texto_id>/delete/', views.texto_delete, name='texto_delete'),
+	path('usuarios/', views.user_list, name = 'user_list'),
+	path('usuarios/delete/<int:user_id>/', views.user_delete, name = 'user_delete'),
 
 	# /a/assunto_geral/
 	path('assunto_geral/', views.assuntos_pasta_list, name='assuntos_pasta_list'),

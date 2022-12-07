@@ -37,7 +37,7 @@
 						</td></tr>
 						{% if usuario|has_role:'professor' %}
 							<tr><td>
-								<a href = "#">Usuários</a>
+								<a href = "{% url 'a:user_list' %}">Usuários</a>
 							</td></tr>
 							<tr><td>
 								<a href = "{% url 'a:curso_list' %}">Cursos</a>
