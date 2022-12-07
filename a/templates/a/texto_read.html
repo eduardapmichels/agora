@@ -2,91 +2,117 @@
 {% load permission_tags %}
 {% load static %}
 {% block content %}
-<div class="container">
-    <div id="infotextoread">
-        <div class="row">
-            <h1>{{texto.titulo}}</h1></br>
-        </div>
-        <div class="row">
-        {% if texto.curso != None %}
-            <h4>{{texto.user}} | {{texto.ano_publicacao}} | {{texto.curso}}</h4>
-        {% else %}
-            <h4>{{texto.user}} | {{texto.ano_publicacao}}</h4>
-        {% endif %}</br>
-        </div>
-        <div class="row">
-            <h6>{{texto.pasta_tematica.topico}} | {{texto.pasta_tematica.assunto_geral.assunto}}</h6></br>
-            </br></br></br>
-        </div>
-    </div>
-    {% if texto.resumo != None %}
-    <div class="row">
-        <h3>Resumo</h3>
-        <p>{{texto.resumo}}</p></br></br>
-    </div>
-    {% endif %}
-    <div class="row">
-        <h3>Texto</h3>
-        <p style="width = 100 vw">{{texto.texto}}</p>
-        </br></br>
-    </div>
-    <!--To do EXPORTAR por pdf-->
 
-    {% if user.is_authenticated %}
-        {% if user == texto.user or user|has_role:'professor' %}
+{% if texto.publico == True or user == texto.user or user|has_role:'professor' %}
+
+    <div class="container">
+        <!--Informações sobre o texto/autor-->
+        <div id="infotextoread">
             <div class="row">
-                {% if texto.publico == False %}
-                    <a class="btn btn-outline-dark" href="{% url 'a:texto_pub' user.id texto.id %}" role="button">Publicar</a>
-                {% else %}
-                    <a class="btn btn-outline-dark" href="{% url 'a:texto_pub' user.id texto.id %}" role="button">Privar</a>
-                {% endif %}
+                <h1>{{texto.titulo}}</h1></br>
             </div>
             <div class="row">
-                <a class="btn btn-outline-dark" href="{% url 'a:texto_update' user.id texto.id %}" role="button">Editar</a>
-            </div>
-            <div class="row">
-                <a class="btn btn-outline-dark" href="{% url 'a:texto_delete' user.id texto.id %}" role="button">Deletar</a>
-            </div>
-            {% if avaliacao %}
-                <div class="row">
-                    </br>
-                    <h4>Avaliação</h4>
-                </div>
-                <div class="row">
-                    <p><b>Nota: </b>{{avaliacao.nota}}</p>
-                </div>
+            {% if texto.curso != None %}
+                <h4>{{texto.user}} | {{texto.ano_publicacao}} | {{texto.curso}}</h4>
             {% else %}
+                <h4>{{texto.user}} | {{texto.ano_publicacao}}</h4>
+            {% endif %}</br>
+            </div>
+            <div class="row">
+                <h6>{{texto.pasta_tematica.topico}} | {{texto.pasta_tematica.assunto_geral.assunto}}</h6>
+            </div>
+        </div>
+
+        <!--Resumo-->
+        {% if texto.resumo %}
+        <div>
+            </br></br>
+            <h3>Resumo</h3>
+            <p>{{texto.resumo}}</p>
+        </div>
+        {% endif %}
+
+        <!--Texto-->
+        <div>
+            </br></br>
+            <h3>Texto</h3>
+            <p>{{texto.texto}}</p>
+        </div>
+        <!--To do EXPORTAR por pdf-->
+
+
+        <!--Ações para quem é autor do texto ou professor-->
+        {% if user.is_authenticated %}
+            {% if user == texto.user or user|has_role:'professor' %}
+            </br></br>
                 <div class="row">
-                    <p><b>Comentário:</b>{{avaliacao.comentario}}</p>
+                    {% if texto.publico == False %}
+                        <a class="btn btn-outline-dark" href="{% url 'a:texto_pub' user.id texto.id %}" role="button">Publicar</a>
+                    {% else %}
+                        <a class="btn btn-outline-dark" href="{% url 'a:texto_pub' user.id texto.id %}" role="button">Privar</a>
+                    {% endif %}
+                    <a class="btn btn-outline-dark" href="{% url 'a:texto_update' user.id texto.id %}" role="button">Editar</a></br>
+                    <a class="btn btn-outline-dark" href="{% url 'a:texto_delete' user.id texto.id %}" role="button">Deletar</a></br>
+                </div>
+
+
+                <!--Avaliação-->
+                <div>
+                    </br>
+                    {% if avaliacao %}
+                        <h4>Avaliação</h4>
+                        <p><b>Nota: </b>{{avaliacao.nota}}</p>
+                        <p><b>Comentário:</b> {{avaliacao.comentario}}</p>
+                        {% if user|has_role:'professor' %}
+                            <a class="btn btn-light" href="{% url 'a:avaliacao_delete' texto.id avaliacao.id %}">- Deletar avaliação</a>
+                        {% endif %}
+                    {% else %}
+                    </br>
+                        <p>Esse texto ainda não foi avaliado.</p>
+                        {% if user|has_role:'professor' %}
+                                <a class="btn btn-light" href="{% url 'a:avaliacao_create' texto.id %}">+ Adicionar avaliação</a>
+                        {% endif %}
+                    {% endif %}
                 </div>
             {% endif %}
         {% endif %}
-    {% endif %}
 
-    <div id="comentarios">
-        {% if user.is_authenticated %}
-            <form action="{% url 'a:comentario_create' user.id texto.id %}" method="POST">
-		        {%csrf_token%}
-		        {{form.as_p}}
-		        <input type = 'submit' value="Publicar" class="btn btn-light"></button>
-	        </form>
-        {% endif %}
-        {% if comentarios %}
-            {% for comentario in comentarios %}
-            <div class="row">
-                <b><p>{{comentario.user}}: </p></b>
-                <p>{{comentario.descricao}}</p>
-                {% if user.is_authenticated %}
-                    {% if comentario.user == user %}
-                        <a class="btn btn light" href="{% url 'comentario_delete' texto.id comentario.id %}"></a>
-                    {% endif %}
-                {% endif %}
 
-            </div>
-            {% endfor %}
-        {% else %}
-            <p>Não há nenhum comentário para esse texto</p>
-        {% endif %}
+       <!--Comentários-->
+        <div id="comentarios">
+            </br></br></br></br>
+            {% if comentarios %}
+                <table class="table">
+                    <tr>
+                        <th>Usuário</th>
+                        <th>Comentário</th>
+                        <th></th>
+                    </tr>
+                    {% for comentario in comentarios %}
+                        <tr>
+                            <td><b>{{comentario.user}}</b></td>
+                            <td>{{comentario.descricao}}</td>
+                            <td>
+                                {% if user.is_authenticated %}
+                                    {% if comentario.user == user or texto.user == user or user|has_role:'professor'%}
+                                        <a class="btn btn-light" href="{% url 'a:comentario_delete' texto.id user.id comentario.id %}"> - Deletar comentário</a>
+                                    {% endif %}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </table>
+
+            {% else %}
+                <p>Não há nenhum comentário para esse texto</p>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+                <a class="btn btn-light" href="{% url 'a:comentario_create' texto.id user.id %}"> + Adicionar comentario</a>
+            {% endif %}
+        </div>
     </div>
-</div>
+{% else %}
+    <p>Você não pode acessar essa página</p>
+{% endif %}
 {% endblock content %}

@@ -1,0 +1,12 @@
+{% extends 'menu.html' %}
+{% block content %}
+<div>
+	<h1>Comentario sobre {{texto}}</h1></br>
+</br></br>
+</div>
+	<form action="{% url 'a:comentario_create' texto.id user.id %}" method="POST">
+		{%csrf_token%}
+		{{form_comentario.as_p}}
+		<input type = 'submit' value="Publicar" class="btn btn-light"></button>
+	</form>
+{% endblock content %}

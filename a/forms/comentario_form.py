@@ -1,4 +1,4 @@
-from a.models.texto import Comentario
+from a.models.comentario import Comentario
 from django import forms
 
 
