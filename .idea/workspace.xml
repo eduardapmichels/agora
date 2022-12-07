@@ -1,77 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/agora.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/apps.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/forms/assuntogeral_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/assuntogeral_form.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/forms/change_role_pass.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/change_role_pass.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/forms/login_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/login_form.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/forms/pasta_tematica_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/pasta_tematica_form.py" afterDir="false" />
+    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Download da nova versão">
+      <change afterPath="$PROJECT_DIR$/a/forms/comentario_form.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/forms/texto_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/texto_form.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/forms/usuario_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/usuario_form.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0002_assuntogeral_curso_pastatematica_alter_usuario_cpf_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/migrations/0002_assuntogeral_curso_pastatematica_alter_usuario_cpf_and_more.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0003_remove_comentario_texto_comentario_user_texto_curso_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/migrations/0003_remove_comentario_texto_comentario_user_texto_curso_and_more.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0004_texto_publico.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/migrations/0004_texto_publico.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0005_alter_texto_curso.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/migrations/0005_alter_texto_curso.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0006_alter_texto_ano_publicacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/migrations/0006_alter_texto_ano_publicacao.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/assunto_geral.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/assunto_geral.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/avaliacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/avaliacao.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/base.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/base.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/comentario.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/comentario.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/curso.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/curso.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/pasta_tematica.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/pasta_tematica.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/texto.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/texto.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/usuario.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/usuario.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/assuntogeral_create.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/assuntogeral_create.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/assuntos_pasta_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/assuntos_pasta_list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/change_role_pass.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/change_role_pass.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/pasta_tematica_create.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/pasta_tematica_create.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/pasta_texto_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/pasta_texto_list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_create.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_create.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_proprio.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_proprio.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/templates/a/texto_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_read.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/user_create.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_create.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/user_login.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/user_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_read.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/tests.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/assunto_geral.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/assunto_geral.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/autenticacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/autenticacao.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/pasta_tematica.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/pasta_tematica.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/perfil.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/perfil.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/texto.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/texto.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/agora/asgi.py" beforeDir="false" afterPath="$PROJECT_DIR$/agora/asgi.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/agora/roles.py" beforeDir="false" afterPath="$PROJECT_DIR$/agora/roles.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/agora/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/agora/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/agora/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/agora/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/agora/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/agora/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/agora/wsgi.py" beforeDir="false" afterPath="$PROJECT_DIR$/agora/wsgi.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/manage.py" beforeDir="false" afterPath="$PROJECT_DIR$/manage.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/index.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/menu.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/menu.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/texto_read.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/texto_read.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/content.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/content.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/footer.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/footer.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/fundo.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/fundo.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/menu.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/menu.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/views/comentarios.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/comentarios.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -84,12 +33,12 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -99,6 +48,18 @@
       <option name="presentableId" value="Default" />
       <updated>1670410981109</updated>
     </task>
+    <task id="LOCAL-00001" summary="Download da nova versão">
+      <created>1670411061464</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1670411061464</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Download da nova versão" />
+    <option name="LAST_COMMIT_MESSAGE" value="Download da nova versão" />
   </component>
 </project>

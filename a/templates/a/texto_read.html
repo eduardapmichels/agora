@@ -64,11 +64,24 @@
     {% endif %}
 
     <div id="comentarios">
+        {% if user.is_authenticated %}
+            <form action="{% url 'a:comentario_create' user.id texto.id %}" method="POST">
+		        {%csrf_token%}
+		        {{form.as_p}}
+		        <input type = 'submit' value="Publicar" class="btn btn-light"></button>
+	        </form>
+        {% endif %}
         {% if comentarios %}
             {% for comentario in comentarios %}
             <div class="row">
                 <b><p>{{comentario.user}}: </p></b>
                 <p>{{comentario.descricao}}</p>
+                {% if user.is_authenticated %}
+                    {% if comentario.user == user %}
+                        <a class="btn btn light" href="{% url 'comentario_delete' texto.id comentario.id %}"></a>
+                    {% endif %}
+                {% endif %}
+
             </div>
             {% endfor %}
         {% else %}
