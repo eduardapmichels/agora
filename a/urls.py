@@ -35,6 +35,7 @@ urlpatterns = [
 
 	# /a/pasta_tematica/
 	path('pasta_tematica/create/', views.pasta_tematica_create, name="pasta_tematica_create"),
+
 	# /a/textos
 	path('texto/<int:texto_id>/', views.texto_read, name='texto_read'),
 	path('texto/<int:texto_id>/comentar/<int:user_id>/', views.comentario_create, name='comentario_create'),

@@ -10,6 +10,7 @@
     	<form action="{% url 'a:user_create' %}" method="POST">
 			{%csrf_token%}
 			{{form.as_p}}
+			{{form_user.as_p}}
 			{{form_usuario.as_p}}
 			<input type = 'submit' class="btn btn-light" value="Enviar">
 		</form>

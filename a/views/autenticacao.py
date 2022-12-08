@@ -8,35 +8,53 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from a.models.usuario import Usuario
 from a.forms.usuario_update import UsuarioUpdateForm, UserUpdateForm
+from django.contrib.auth.forms import UserCreationForm
 def user_create(request):
 	if request.method == "POST":
-		form = UserForm(request.POST)
+		form = UserCreationForm(request.POST)
 		form_usuario = UsuarioForm(request.POST)
+		form_user = UserForm(request.POST)
 		cpf = request.POST.get('cpf')
 		last_name = request.POST.get('last_name')
 		first_name = request.POST.get('first_name')
-		username = request.POST.get('username')
 		email = request.POST.get('email')
-		password = request.POST.get('password')
 		if form.is_valid():
-			try:
-				usuario_cpf = Usuario.objects.get(cpf=cpf)
-				mensagem = 'Erro! Já existe um usuário com o mesmo cpf'
+			if cpf.isdigit():
+				try:
+					usuario_cpf = Usuario.objects.get(cpf=cpf)
+					usuario_email = User.objects.get(email=email)
+					mensagem = 'Erro! Já existe um usuário com o mesmo cpf ou email'
 
+					context = {
+						'form': form,
+						'form_usuario':form_usuario,
+						'mensagem': mensagem,
+						'form_user':form_user,
+					}
+					if usuario_cpf or usuario_email:
+						return render(request, 'a/user_create.html', context)
+
+				except Usuario.DoesNotExist:
+					user = form.save()
+					user.last_name = last_name
+					user.save()
+					user.first_name = first_name
+					user.save()
+					user.email = email
+					user.save()
+					usuario = Usuario(user = user, cpf = cpf)
+					usuario.save()
+					assign_role(user, 'usuario')
+					return redirect('a:user_login')
+			else:
+				mensagem = 'O CPF é composto apenas de números'
 				context = {
 					'form': form,
-					'form_usuario':form_usuario,
+					'form_usuario': form_usuario,
 					'mensagem': mensagem,
+					'form_user': form_user
 				}
-				if usuario_cpf:
-					return render(request, 'a/user_create.html', context)
-
-			except Usuario.DoesNotExist:
-				user = User.objects.create_user(username = username, first_name = first_name, last_name = last_name, email = email, password = password)
-				usuario = Usuario(user = user, cpf = cpf)
-				usuario.save()
-				assign_role(user, 'usuario')
-				return redirect('a:user_login')
+				return render(request, 'a/user_create.html', context)
 
 		else:
 			mensagem = 'Preencha os dados corretamente'
@@ -44,13 +62,15 @@ def user_create(request):
 				'form': form,
 				'form_usuario': form_usuario,
 				'mensagem': mensagem,
+				'form_user':form_user
 			}
 			return render(request, 'a/user_create.html', context)
 
 	else:
-		form = UserForm()
+		form = UserCreationForm()
 		form_usuario = UsuarioForm()
-		context={'form': form, 'form_usuario':form_usuario}
+		form_user = UserForm()
+		context={'form': form, 'form_usuario':form_usuario, 'form_user':form_user}
 		return render(request, 'a/user_create.html', context)
 
 

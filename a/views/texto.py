@@ -25,27 +25,31 @@ def texto_read(request, texto_id):
 @has_role_decorator('autor')
 def texto_update(request,user_id,texto_id):
 	user = get_object_or_404(User, pk = user_id)
+	texto = get_object_or_404(Texto, pk=texto_id)
 	if request.user == user or has_role(request.user, ['professor']):
-		texto = get_object_or_404(Texto, pk = texto_id)
-		form = TextoForm(request.POST, instance=texto)
 		if request.method == 'POST':
+			form = TextoForm(request.POST, instance=texto)
 			if form.is_valid():
 				form.save()
-				return redirect('a/texto_read', texto.id)
+				return redirect('a:texto_read', texto.id)
 
 			else:
 				context = {
 					'form': form,
 					'mensagem': 'Preencha os dados corretamente',
-					'user':user
+					'user':user,
+					'texto':texto,
 				}
-				return render(request, 'a/texto_create.html', context)
+				return render(request, 'a/texto_update.html', context)
 
 		else:
+			form = TextoForm(instance=texto)
 			context = {
 				'form': form,
+				'user':user,
+				'texto':texto
 			}
-			return render(request, 'a/texto_create.html', context)
+			return render(request, 'a/texto_update.html', context)
 	else:
 		return redirect('index')
 
@@ -53,27 +57,31 @@ def texto_update(request,user_id,texto_id):
 @has_role_decorator('autor')
 def texto_create(request, user_id):
 	user = get_object_or_404(User, pk = user_id)
-	if request.method == 'POST':
-		form = TextoForm(request.POST)
-		if form.is_valid():
-			texto = form.save()
-			return redirect('a:texto_read', texto.id)
+	if request.user == user:
+		if request.method == 'POST':
+			form = TextoForm(request.POST)
+			if form.is_valid():
+				texto = form.save()
+				texto.user = user
+				texto.save()
+				return redirect('a:texto_read', texto.id)
+
+			else:
+				context = {
+					'user': user,
+					'form': form,
+					'mensagem': 'Preencha os dados corretamente',
+				}
+				return render(request, 'a/texto_create.html', context)
 
 		else:
+			form = TextoForm()
 			context = {
-				'user': user,
-				'form': form,
-				'mensagem': 'Preencha os dados corretamente',
+				'form':form,
 			}
-			return render(request, 'a/texto_create.html', context)
-
+			return render(request,'a/texto_create.html', context)
 	else:
-		form = TextoForm()
-		context = {
-			'form':form,
-		}
-		return render(request,'a/texto_create.html', context)
-
+		return redirect('index')
 @login_required
 @has_role_decorator('autor')
 def texto_delete(request,user_id,texto_id):
