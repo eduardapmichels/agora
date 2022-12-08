@@ -27,7 +27,7 @@ def texto_update(request,user_id,texto_id):
 	user = get_object_or_404(User, pk = user_id)
 	if request.user == user or has_role(request.user, ['professor']):
 		texto = get_object_or_404(Texto, pk = texto_id)
-		form = TextoForm(texto.POST, instance=texto)
+		form = TextoForm(request.POST, instance=texto)
 		if request.method == 'POST':
 			if form.is_valid():
 				form.save()

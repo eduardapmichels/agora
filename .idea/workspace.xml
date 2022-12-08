@@ -4,22 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Não lembro o que eu fiz bjbj">
-      <change afterPath="$PROJECT_DIR$/a/forms/usuario_update.py" afterDir="false" />
+    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Perfil pode ser atualizado e eu não aguento mais esse trabalho com esse prazo">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/forms/usuario_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/usuario_form.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_read.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/user_create.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_create.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/user_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_read.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/user_update.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_update.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/autenticacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/autenticacao.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/perfil.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/perfil.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/views/texto.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/texto.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/menu.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/menu.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/texto_read.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/texto_read.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/fundo.html" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -122,7 +110,14 @@
       <option name="project" value="LOCAL" />
       <updated>1670431849544</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Perfil pode ser atualizado e eu não aguento mais esse trabalho com esse prazo">
+      <created>1670525993220</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1670525993220</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -143,7 +138,8 @@
     <MESSAGE value="Create, delete, update e list para curso --&gt; tem que arrumar os updates" />
     <MESSAGE value="Usuario list no perfil" />
     <MESSAGE value="Verifiquei se o usuario que estava pedindo era o mesmo sobre quem estava referenciando na url --&gt; arrumado problemas de segurança, eu acho" />
-    <option name="LAST_COMMIT_MESSAGE" value="Verifiquei se o usuario que estava pedindo era o mesmo sobre quem estava referenciando na url --&gt; arrumado problemas de segurança, eu acho" />
+    <MESSAGE value="Perfil pode ser atualizado e eu não aguento mais esse trabalho com esse prazo" />
+    <option name="LAST_COMMIT_MESSAGE" value="Perfil pode ser atualizado e eu não aguento mais esse trabalho com esse prazo" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
