@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from a.forms.usuario_form import UsuarioForm
+from a.forms.usuario_form import UsuarioForm, UserForm
 from a.forms.login_form import LoginForm
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth import decorators
@@ -7,57 +7,50 @@ from rolepermissions.roles import assign_role
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from a.models.usuario import Usuario
-
+from a.forms.usuario_update import UsuarioUpdateForm, UserUpdateForm
 def user_create(request):
 	if request.method == "POST":
-		form = UsuarioForm(request.POST)
-
-		username = request.POST.get('username')
-		first_name = request.POST.get('first_name')
-		last_name = request.POST.get('last_name')
+		form = UserForm(request.POST)
+		form_usuario = UsuarioForm(request.POST)
 		cpf = request.POST.get('cpf')
+		last_name = request.POST.get('last_name')
+		first_name = request.POST.get('first_name')
+		username = request.POST.get('username')
 		email = request.POST.get('email')
 		password = request.POST.get('password')
-		password_confirma = request.POST.get('password_confirma')
-
-
 		if form.is_valid():
-			if password == password_confirma:
-				#if User.objects.filter(username=username.cleaned_data['username']).exists():
-				#	'''mensagem = 'Nome de usuario já existe'
-				#	context = {
-				#		'form':form,
-				#		'mensagem':mensagem
-				#	}
-				#	return render(request, 'a/user_create.html', context)'''
-				#else:
-				user = User.objects.create_user(username = username, first_name = first_name, last_name = last_name, email = email, password = password, is_superuser = False, is_staff = False, is_active = True)
-				user.save()
+			try:
+				usuario_cpf = Usuario.objects.get(cpf=cpf)
+				mensagem = 'Erro! Já existe um usuário com o mesmo cpf'
+
+				context = {
+					'form': form,
+					'form_usuario':form_usuario,
+					'mensagem': mensagem,
+				}
+				if usuario_cpf:
+					return render(request, 'a/user_create.html', context)
+
+			except Usuario.DoesNotExist:
+				user = User.objects.create_user(username = username, first_name = first_name, last_name = last_name, email = email, password = password)
 				usuario = Usuario(user = user, cpf = cpf)
 				usuario.save()
-				assign_role(user,'usuario')
+				assign_role(user, 'usuario')
 				return redirect('a:user_login')
-				
-			else:
-				mensagem = 'As senhas não combinam'
-				context = {
-					'form':form,
-					'mensagem':mensagem
-				}
-				return render(request, 'a/user_create.html', context)
-
 
 		else:
-			mensagem = 'Preencha os campos corretamente'
+			mensagem = 'Preencha os dados corretamente'
 			context = {
-				'form':form,
-				'mensagem':mensagem
+				'form': form,
+				'form_usuario': form_usuario,
+				'mensagem': mensagem,
 			}
 			return render(request, 'a/user_create.html', context)
 
 	else:
-		form = UsuarioForm()
-		context={'form': form}
+		form = UserForm()
+		form_usuario = UsuarioForm()
+		context={'form': form, 'form_usuario':form_usuario}
 		return render(request, 'a/user_create.html', context)
 
 
@@ -93,13 +86,43 @@ def user_logout(request, user_id):
 	return redirect('index')
 
 @login_required
-def user_update(requeste,user_id):
+def user_update(request,user_id):
 	user= get_object_or_404(User, pk=user_id)
+	usuario = get_object_or_404(Usuario, pk = user_id)
 	if request.method == "POST":
-		form = UsuarioForm(user)
-		if form.is_valid():
-			form.save()
-		context={
+		form = UserUpdateForm(request.POST, instance=user)
+		form_usuario = UsuarioUpdateForm(request.POST, instance = usuario)
+		cpf = request.POST.get('cpf')
 
-		}
+		if form.is_valid():
+			try:
+				usuario_cpf = Usuario.objects.get(cpf=cpf)
+				mensagem = 'Erro! Já existe um usuário com o mesmo cpf'
+
+				context = {
+					'form': form,
+					'form_usuario': form_usuario,
+					'mensagem': mensagem,
+				}
+				if usuario_cpf:
+					return render(request, 'a/user_update.html', context)
+
+			except Usuario.DoesNotExist:
+				user = form.save()
+				usuario = form_usuario.save()
+				return redirect('a:user_read', user_id)
+
+		else:
+			mensagem = 'Preencha os dados corretamente'
+			context = {
+				'form': form,
+				'form_usuario': form_usuario,
+				'mensagem': mensagem,
+			}
+			return render(request, 'a/user_update.html', context)
+
+	else:
+		form = UserUpdateForm(instance = user)
+		form_usuario = UsuarioUpdateForm(instance = usuario)
+		context = {'form': form, 'form_usuario': form_usuario}
 		return render(request, 'a/user_update.html', context)

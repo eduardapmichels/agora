@@ -13,7 +13,12 @@
 
 #navbarmargem{
     margin-right: 5%;
-    margin-left: 5%
+    margin-left: 5%;
 }
 
-
+#content{
+    margin-bottom: 7%;
+    margin-top: 7%;
+    display: block;
+    justify-content: center;
+}

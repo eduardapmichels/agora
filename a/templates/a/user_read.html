@@ -12,9 +12,9 @@
 						<h5 class="card-title">{{user.first_name}} {{user.last_name}}</h5>
 					</div>
 					<ul class="list-group list-group-flush">
-						<li class="list-group-item">{{user.email}}</li>
-						<li class="list-group-item">{{usuario.cpf}}</li>
-						<li class="list-group-item">{{usuario.lattes}}</li>
+						<li class="list-group-item">Email: {{user.email}}</li>
+						<li class="list-group-item">CPF: {{usuario.cpf}}</li>
+						<li class="list-group-item">Currículo Lattes: {{usuario.lattes}}</li>
 					</ul>
 					<div class="card-body">
 						{% if user|has_role:'professor' %}
@@ -24,7 +24,7 @@
 						{% elif user|has_role:'usuario' %}
 							<a href="{% url 'a:change_autor' user.id%}" class="card-link">Quer ser um autor?</a>
 						{% endif %}
-						<a href="#" class="card-link">Atualizar</a>
+						<a href="{% url 'a:user_update' user.id %}" class="card-link">Atualizar</a>
 						<a href="{% url 'a:user_delete' user.id %}" class="card-link">Deletar</a>
 						<a href="{% url 'a:user_logout' user.id %}" class="card-link">Log out</a>
 					</div>

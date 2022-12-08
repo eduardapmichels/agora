@@ -5,20 +5,20 @@
 
 {% if texto.publico == True or user == texto.user or user|has_role:'professor' %}
 
-    <div class="container">
+    <div>
         <!--Informações sobre o texto/autor-->
         <div id="infotextoread">
-            <div class="row">
+            <div class = 'row'>
                 <h1>{{texto.titulo}}</h1></br>
             </div>
-            <div class="row">
+            <div class = 'row'>
             {% if texto.curso != None %}
                 <h4>{{texto.user}} | {{texto.ano_publicacao}} | {{texto.curso}}</h4>
             {% else %}
                 <h4>{{texto.user}} | {{texto.ano_publicacao}}</h4>
-            {% endif %}</br>
+            {% endif %}
             </div>
-            <div class="row">
+            <div class = 'row'>
                 <h6>{{texto.pasta_tematica.topico}} | {{texto.pasta_tematica.assunto_geral.assunto}}</h6>
             </div>
         </div>

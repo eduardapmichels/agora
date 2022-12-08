@@ -34,7 +34,7 @@ def user_delete_prof(request, user_id):
 	user.delete()
 	return redirect('a:user_list')
 
-@has_role_decorator('usuario')
+@login_required
 def user_delete(request, user_id):
 	user = get_object_or_404(User, pk=user_id)
 	if request.user == user:
