@@ -2,59 +2,55 @@
 {% load permission_tags %}
 {% load static %}
 {% block content %}
-# TO DO: Precisa ser autenticado- eu acho não entendi direito
-	{% if mensagem %}
-		{{mensagem}}
-	{% endif %}
-	<div class="cointainer">
-		<div class = "row">
-			<div class="col">
-				<div class="card" style="width: auto;">
-					<div class="card-body">
-						<h5 class="card-title">{{user.first_name}} {{user.last_name}}</h5>
-					</div>
-					<ul class="list-group list-group-flush">
-						<li class="list-group-item">Email: {{user.email}}</li>
-						<li class="list-group-item">CPF: {{usuario.cpf}}</li>
-						<li class="list-group-item">Currículo Lattes: {{usuario.lattes}}</li>
-					</ul>
-					<div class="card-body">
-						{% if user|has_role:'professor' %}
-							<a class="card-link">Professor</a>
-						{% elif user|has_role:'autor' %}
-							<a href="{% url 'a:change_professor' user.id %}" class="card-link">Quer ser um professor?</a>
-						{% elif user|has_role:'usuario' %}
-							<a href="{% url 'a:change_autor' user.id %}" class="card-link">Quer ser um autor?</a>
-						{% endif %}
-						<a href="{% url 'a:user_update' user.id %}" class="card-link">Atualizar</a>
-						<a href="{% url 'a:user_delete' user.id %}" class="card-link">Deletar</a>
-						<a href="{% url 'a:user_logout' user.id %}" class="card-link">Log out</a>
-					</div>
+{% if mensagem %}
+	{{mensagem}}
+{% endif %}
+<div class="cointainer">
+	<div class = "row">
+		<div class="col">
+			<div class="card" style="width: auto;">
+				<div class="card-body">
+					<h5 class="card-title">{{user.first_name}} {{user.last_name}}</h5>
+				</div>
+				<ul class="list-group list-group-flush">
+					<li class="list-group-item">Email: {{user.email}}</li>
+					<li class="list-group-item">CPF: {{usuario.cpf}}</li>
+					<li class="list-group-item">Currículo Lattes: {{usuario.lattes}}</li>
+				</ul>
+				<div class="card-body">
+					{% if user|has_role:'professor' %}
+						<a class="card-link"></a>
+					{% elif user|has_role:'autor' %}
+						<a href="{% url 'a:change_professor' user.id %}" class="card-link">Quer ser um professor?</a>
+					{% elif user|has_role:'usuario' %}
+						<a href="{% url 'a:change_autor' user.id %}" class="card-link">Quer ser um autor?</a>
+					{% endif %}
+					<a href="{% url 'a:user_update' user.id %}" class="card-link">Atualizar</a>
+					<a href="{% url 'a:user_delete' user.id %}" class="card-link">Deletar</a>
+					<a href="{% url 'a:user_logout' user.id %}" class="card-link">Log out</a>
 				</div>
 			</div>
-			{% if user|has_role:'autor' %}
-				<div class="col">
-					<table class="table">
-						<tr><td>
-							<a href = "{% url 'a:textos_proprios' user.id %}">Textos</a>
-						</td></tr>
-						{% if user|has_role:'professor' %}
-							<tr><td>
-								<a href = "{% url 'a:user_list' %}">Usuários</a>
-							</td></tr>
-							<tr><td>
-								<a href = "{% url 'a:curso_list' %}">Cursos</a>
-							</td></tr>
-							<tr><td>
-								<a href = "{% url 'a:assuntos_pasta_list' %}">Assuntos Gerais</a>
-							</td></tr>
-							<tr><td>
-								<a>Pastas Temáticas</a>
-							</td></tr>
-						{% endif %}
-					</table>
-				</div>
-			{% endif %}
 		</div>
+		{% if user|has_role:'autor' %}
+			<div class="col">
+				<table class="table">
+					<tr><td>
+						<a href = "{% url 'a:textos_proprios' user.id %}">Textos</a>
+					</td></tr>
+					{% if user|has_role:'professor' %}
+						<tr><td>
+							<a href = "{% url 'a:user_list' %}">Usuários</a>
+						</td></tr>
+						<tr><td>
+							<a href = "{% url 'a:curso_list' %}">Cursos</a>
+						</td></tr>
+						<tr><td>
+							<a href = "{% url 'a:assuntos_pasta_list' %}">Assuntos Gerais</a>
+						</td></tr>
+					{% endif %}
+				</table>
+			</div>
+		{% endif %}
 	</div>
+</div>
 {% endblock content %}

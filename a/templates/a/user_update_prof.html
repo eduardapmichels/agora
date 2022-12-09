@@ -1,0 +1,15 @@
+{% extends 'menu.html' %}
+{% block content %}
+<div>
+	<h1>Atualização de papel de usuário</h1></br>
+	{% if mensagem %}
+		<ul><li>{{mensagem}}</li></ul>
+	{% endif %}
+</br></br>
+</div>
+    	<form action="{% url 'a:user_update_prof' user.id %}" method="POST">
+			{%csrf_token%}
+			{{form.as_p}}
+			<input type = 'submit' class="btn btn-light" value="Enviar">
+		</form>
+{% endblock content %}

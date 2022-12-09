@@ -25,7 +25,7 @@ class Texto(BaseModel):
     """Textos"""
     titulo = models.CharField(max_length = 200)
     resumo = models.TextField(null=True, blank = True, default=None)
-    pasta_tematica = models.ForeignKey(PastaTematica, on_delete = models.SET_NULL, null = True, blank = False)
+    pasta_tematica = models.ForeignKey(PastaTematica, on_delete = models.PROTECT)
     texto = models.TextField()
     ano_publicacao = models.IntegerField(null=True, blank = False, validators = [MaxValueValidator(datetime.date.today().year), MinValueValidator(2017)])
     user =  models.ForeignKey(User, on_delete = models.SET_NULL, null=True, blank = False)

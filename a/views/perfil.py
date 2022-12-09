@@ -59,7 +59,7 @@ def user_update_prof(request, user_id):
 
 				if has_role(user, ['professor']):
 					remove_role(user, 'professor')
-			return redirect('a:user_read', user.id)
+			return redirect('index')
 
 		else:
 			context = {
@@ -68,7 +68,7 @@ def user_update_prof(request, user_id):
 				'mensagem': 'Preencha corretamente os dados',
 				'usuario':usuario
 			}
-			return render(request, 'a/user_update.html', context)
+			return render(request, 'a/user_update_prof.html', context)
 
 	else:
 		form = UsuarioRoleForm()
@@ -77,7 +77,7 @@ def user_update_prof(request, user_id):
 			'form': form,
 			'usuario':usuario
 		}
-		return render(request, 'a/user_update.html', context)
+		return render(request, 'a/user_update_prof.html', context)
 
 @login_required
 def user_delete(request, user_id):
