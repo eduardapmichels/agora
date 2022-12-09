@@ -7,7 +7,7 @@ class PastaTematica(BaseModel):
     topico = models.CharField(max_length = 50, unique = True)
     descricao = models.TextField(null=True, blank = True)
     observacao = models.CharField(null=True, blank = True, max_length = 650)
-    assunto_geral = models.ForeignKey(AssuntoGeral,  on_delete = models.PROTECT)
+    assunto_geral = models.ForeignKey(AssuntoGeral,  on_delete = models.SET_NULL, null = True, blank = False)
 
     class Meta():
         """É possível criar objetos Pasta temática"""
