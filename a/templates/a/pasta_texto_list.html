@@ -16,11 +16,25 @@
                 <tr>
                     <th>Título</th>
                     <th>Autor</th>
+                    {% if user.is_authenticated %}
+                        {% if user|has_role:'professor' %}
+                            <th>Avaliado</th>
+                        {% endif %}
+                    {% endif %}
                 </tr>
                 {% for texto in textos %}
                     <tr>
                         <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.titulo}}</a></td>
                         <td>{{texto.user.first_name}} {{texto.user.last_name}}</td>
+                        {% if user.is_authenticated %}
+                            {% if user|has_role:'professor' %}
+                                {% if texto.avaliado %}
+                                    <td>Sim</td>
+                                {% else %}
+                                    <td>Não</td>
+                                {% endif %}
+                            {% endif %}
+                    {% endif %}
                     </tr>
                 {% endfor %}
              </table>
@@ -35,7 +49,7 @@
 {% if user.is_authenticated %}
     {% if user|has_role:'autor' %}
         <div class="row">
-            <a class="btn btn-light" href="{% url 'a:texto_create' user.id %}">+ Adicionar texto</a>
+            <a class="btn btn-light" href="{% url 'a:texto_create' user.id %}"> Adicionar texto</a>
         </div>
     {% endif %}
     {% if user|has_role:'professor' %}

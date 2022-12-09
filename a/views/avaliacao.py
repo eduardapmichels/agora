@@ -16,6 +16,8 @@ def avaliacao_create(request, texto_id):
         if form.is_valid():
             avaliacao = Avaliacao(nota = nota, comentario = comentario, texto = texto)
             avaliacao.save()
+            texto.avaliado = True
+            texto.save()
             return redirect('a:texto_read', texto.id)
 
         else:
@@ -29,6 +31,9 @@ def avaliacao_create(request, texto_id):
 
 @has_role_decorator('professor')
 def avaliacao_delete(request,texto_id,avaliacao_id):
+    texto = get_object_or_404(Texto, pk = texto_id)
     avaliacao = get_object_or_404(Avaliacao, pk = avaliacao_id)
     avaliacao.delete()
+    texto.avaliado = False
+    texto.save()
     return redirect('a:texto_read', texto_id)

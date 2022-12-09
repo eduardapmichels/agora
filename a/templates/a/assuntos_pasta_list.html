@@ -52,15 +52,14 @@
 {% endif %}
 {% if user.is_authenticated %}
         {% if user|has_role:'professor' %}
-
+        <div>
             <div class="row">
-                <a class="btn  btn-light" href="{% url 'a:pasta_tematica_create' %}">Adicionar Pasta Temática</a>
+                <a class="btn  btn-light" href="{% url 'a:pasta_tematica_create' %}">Adicioanar Pasta Temática</a>
             </div>
             <div class="row">
-                <a class="btn btn-light" href="{% url 'a:assuntogeral_create' %}">Adicionar Assunto Geral</a>
+                <a class="btn  btn-light" href="{% url 'a:assuntogeral_create' %}">Adicionar Assunto Geral</a>
             </div>
-
-
-    {% endif %}
-    {% endif %}
+        </div>
+        {% endif %}
+{% endif %}
 {% endblock content %}

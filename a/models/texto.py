@@ -31,6 +31,7 @@ class Texto(BaseModel):
     user =  models.ForeignKey(User, on_delete = models.SET_NULL, null=True, blank = False)
     curso = models.ForeignKey(Curso, on_delete = models.SET_NULL, null = True, blank = True)
     publico = models.BooleanField(default = False)
+    avaliado = models.BooleanField(default = False)
 
     class Meta():
         """É possível criar objetos AssuntoGeral"""
