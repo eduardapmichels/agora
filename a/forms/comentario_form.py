@@ -6,5 +6,5 @@ class ComentarioForm(forms.ModelForm):
     """Documentação"""
     class Meta:
         model = Comentario
-        fields = '__all__'
+        fields = ['descricao']
 

@@ -11,8 +11,11 @@ def avaliacao_create(request, texto_id):
     texto = get_object_or_404(Texto, pk = texto_id)
     if request.method == 'POST':
         form = AvaliacaoForm(request.POST)
+        nota = request.POST.get('nota')
+        comentario = request.POST.get('comentario')
         if form.is_valid():
-            form.save()
+            avaliacao = Avaliacao(nota = nota, comentario = comentario, texto = texto)
+            avaliacao.save()
             return redirect('a:texto_read', texto.id)
 
         else:

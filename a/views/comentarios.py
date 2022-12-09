@@ -14,8 +14,10 @@ def comentario_create(request, texto_id, user_id):
 		texto = get_object_or_404(Texto, pk = texto_id)
 		if request.method == 'POST':
 			form = ComentarioForm(request.POST)
+			descricao = request.POST.get('descricao')
 			if form.is_valid():
-				comentario = form.save()
+				comentario = Comentario(user=user, texto=texto, descricao=descricao)
+				comentario.save()
 				return redirect('a:texto_read', texto.id)
 
 			else:
