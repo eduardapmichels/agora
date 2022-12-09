@@ -18,10 +18,9 @@ def assuntos_pasta_list(request):
 	return render(request, 'a/assuntos_pasta_list.html', context)
 
 @has_role_decorator('professor')
-def assuntogeral_delete(request,assunto_id):
-	assuntos= get_object_or_404(AssuntoGeral, pk = assunto_id)
-	assuntos.delete()\
-
+def assuntogeral_delete(request,assunto_geral_id):
+	assuntos= get_object_or_404(AssuntoGeral, pk = assunto_geral_id)
+	assuntos.delete()
 	return redirect('a:assuntos_pasta_list')
 
 
@@ -32,8 +31,7 @@ def assuntogeral_create(request):
 		form=AssuntoGeralForm(request.POST)
 		if form.is_valid():
 			form.save()
-			mensagem="Assunto Geral criado com sucesso!"
-			return redirect('a:assuntos_pasta_list', mensagem)
+			return redirect('a:assuntos_pasta_list')
 		else:
 			mensagem = 'Preencha os dados corretamente'
 			context= {
@@ -56,8 +54,7 @@ def assuntogeral_update(request, assunto_geral_id):
 		form=AssuntoGeralForm(request.POST, instance = assunto_geral)
 		if form.is_valid():
 			form.save()
-			mensagem="Assunto Geral atualizado com sucesso!"
-			return redirect('a:assuntos_pasta_list', mensagem)
+			return redirect('a:assuntos_pasta_list')
 		else:
 			mensagem = 'Preencha os dados corretamente'
 			context= {

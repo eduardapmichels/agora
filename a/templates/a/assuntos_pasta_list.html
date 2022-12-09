@@ -10,7 +10,9 @@
 {% if assuntos %}
     {% for assunto in assuntos %}
         <div>
-            <div><h4>{{assunto.assunto}}</h4></br></div>
+            <div><h4>{{assunto.assunto}}</h4></br>
+            <p>{{assunto.descricao}}</p></br></div>
+
             <table class="table">
                 <tr>
                     <th>Pasta Temática</th>

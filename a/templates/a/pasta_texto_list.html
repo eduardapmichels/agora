@@ -2,7 +2,13 @@
 {% block content %}
 
 {% if pasta %}
-    <div><h1>{{pasta.topico}}</h1></br></br></br></div>
+        <div id="infotextoread"><h1>{{pasta.topico}}</h1>
+        <h4>{{pasta.assunto_geral}}</h4>
+        <p>{{pasta.descricao}}</p>
+        <p><i>{{pasta.observacao}}</i></p>
+
+
+        </br></br></br></div>
         <div>
             <table class="table">
                 <tr>
