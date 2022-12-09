@@ -6,6 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Falta: exportar texto, busca&#10;&#10;Arrumar a margem do texto, das descrições&#10;&#10;Index responsivo">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_read.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/assunto_cotent.css" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -257,7 +260,14 @@
       <option name="project" value="LOCAL" />
       <updated>1670614017105</updated>
     </task>
-    <option name="localTasksCounter" value="30" />
+    <task id="LOCAL-00030" summary="Falta: exportar texto, busca&#10;&#10;Arrumar a margem do texto, das descrições&#10;&#10;Index responsivo">
+      <created>1670614825635</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1670614825635</updated>
+    </task>
+    <option name="localTasksCounter" value="31" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
