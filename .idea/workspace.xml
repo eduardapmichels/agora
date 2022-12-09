@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="DB makemigration and migrate">
+    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Não dá para acessar se estiver logado">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/user_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_read.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/autenticacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/autenticacao.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -167,7 +165,14 @@
       <option name="project" value="LOCAL" />
       <updated>1670581193488</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="Não dá para acessar se estiver logado">
+      <created>1670582236799</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1670582236799</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -192,7 +197,8 @@
     <MESSAGE value="Coisas que faltam:&#10;&#10;Updates de tudo&#10;Forms de todos: fazer do método mais chato: request.POST.get('nanana') e depois validar, por exemplo, o lenght, se o CPF é só de números...&#10;&#10;O forms do texto, do comentário e da avaliação tem que ser refeitos para organizar quem é o autor (texto e comentarios) e qual é o texto (comentários e avaliacao) automáticamente, sem ficar, necessariamente alterando as coisas e permitindo que seja escrito um texto em nome de outro&#10;&#10;&#10;Temos que também arrumar o frontend do index e fazer o rodapé (se sobrar tempo e vontade)&#10;&#10;Para os usuários, temos que fazer um def para que um professor possa alterar o role sem depender que o usuário faça isso e sem depender de senha&#10;&#10;Delete e update pasta tematica e assunto geral&#10;&#10;Ver como faz para um texto ficar em uma pasta temática específica (Pasta Temática não especificada) quando a de origem for excluída ou um assunto geral também, no caso das pastas temáticas&#10;&#10;Exportar em PDF (?)&#10;&#10;Organizar o list dos usuários" />
     <MESSAGE value="Arrumei o criar usuario&#10;&#10;Arrumei o criar texto e o update de texto" />
     <MESSAGE value="DB makemigration and migrate" />
-    <option name="LAST_COMMIT_MESSAGE" value="DB makemigration and migrate" />
+    <MESSAGE value="Não dá para acessar se estiver logado" />
+    <option name="LAST_COMMIT_MESSAGE" value="Não dá para acessar se estiver logado" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
