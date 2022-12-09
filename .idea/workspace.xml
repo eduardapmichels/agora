@@ -4,16 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Coisas que faltam:&#10;&#10;Updates de tudo&#10;Forms de todos: fazer do método mais chato: request.POST.get('nanana') e depois validar, por exemplo, o lenght, se o CPF é só de números...&#10;&#10;O forms do texto, do comentário e da avaliação tem que ser refeitos para organizar quem é o autor (texto e comentarios) e qual é o texto (comentários e avaliacao) automáticamente, sem ficar, necessariamente alterando as coisas e permitindo que seja escrito um texto em nome de outro&#10;&#10;&#10;Temos que também arrumar o frontend do index e fazer o rodapé (se sobrar tempo e vontade)&#10;&#10;Para os usuários, temos que fazer um def para que um professor possa alterar o role sem depender que o usuário faça isso e sem depender de senha&#10;&#10;Delete e update pasta tematica e assunto geral&#10;&#10;Ver como faz para um texto ficar em uma pasta temática específica (Pasta Temática não especificada) quando a de origem for excluída ou um assunto geral também, no caso das pastas temáticas&#10;&#10;Exportar em PDF (?)&#10;&#10;Organizar o list dos usuários">
-      <change afterPath="$PROJECT_DIR$/a/templates/a/texto_update.html" afterDir="false" />
+    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Arrumei o criar usuario&#10;&#10;Arrumei o criar texto e o update de texto">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/forms/texto_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/texto_form.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/forms/usuario_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/usuario_form.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/user_create.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_create.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/autenticacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/autenticacao.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/texto.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/texto.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,13 +32,13 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "last_opened_file_path": "/home/eduardamichels/PycharmProjects/agora/a/templates/a"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/eduardamichels/PycharmProjects/agora/a/templates/a&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/a/templates/a" />
@@ -131,7 +123,14 @@
       <option name="project" value="LOCAL" />
       <updated>1670528695272</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Arrumei o criar usuario&#10;&#10;Arrumei o criar texto e o update de texto">
+      <created>1670538750035</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1670538750035</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -154,7 +153,8 @@
     <MESSAGE value="Verifiquei se o usuario que estava pedindo era o mesmo sobre quem estava referenciando na url --&gt; arrumado problemas de segurança, eu acho" />
     <MESSAGE value="Perfil pode ser atualizado e eu não aguento mais esse trabalho com esse prazo" />
     <MESSAGE value="Coisas que faltam:&#10;&#10;Updates de tudo&#10;Forms de todos: fazer do método mais chato: request.POST.get('nanana') e depois validar, por exemplo, o lenght, se o CPF é só de números...&#10;&#10;O forms do texto, do comentário e da avaliação tem que ser refeitos para organizar quem é o autor (texto e comentarios) e qual é o texto (comentários e avaliacao) automáticamente, sem ficar, necessariamente alterando as coisas e permitindo que seja escrito um texto em nome de outro&#10;&#10;&#10;Temos que também arrumar o frontend do index e fazer o rodapé (se sobrar tempo e vontade)&#10;&#10;Para os usuários, temos que fazer um def para que um professor possa alterar o role sem depender que o usuário faça isso e sem depender de senha&#10;&#10;Delete e update pasta tematica e assunto geral&#10;&#10;Ver como faz para um texto ficar em uma pasta temática específica (Pasta Temática não especificada) quando a de origem for excluída ou um assunto geral também, no caso das pastas temáticas&#10;&#10;Exportar em PDF (?)&#10;&#10;Organizar o list dos usuários" />
-    <option name="LAST_COMMIT_MESSAGE" value="Coisas que faltam:&#10;&#10;Updates de tudo&#10;Forms de todos: fazer do método mais chato: request.POST.get('nanana') e depois validar, por exemplo, o lenght, se o CPF é só de números...&#10;&#10;O forms do texto, do comentário e da avaliação tem que ser refeitos para organizar quem é o autor (texto e comentarios) e qual é o texto (comentários e avaliacao) automáticamente, sem ficar, necessariamente alterando as coisas e permitindo que seja escrito um texto em nome de outro&#10;&#10;&#10;Temos que também arrumar o frontend do index e fazer o rodapé (se sobrar tempo e vontade)&#10;&#10;Para os usuários, temos que fazer um def para que um professor possa alterar o role sem depender que o usuário faça isso e sem depender de senha&#10;&#10;Delete e update pasta tematica e assunto geral&#10;&#10;Ver como faz para um texto ficar em uma pasta temática específica (Pasta Temática não especificada) quando a de origem for excluída ou um assunto geral também, no caso das pastas temáticas&#10;&#10;Exportar em PDF (?)&#10;&#10;Organizar o list dos usuários" />
+    <MESSAGE value="Arrumei o criar usuario&#10;&#10;Arrumei o criar texto e o update de texto" />
+    <option name="LAST_COMMIT_MESSAGE" value="Arrumei o criar usuario&#10;&#10;Arrumei o criar texto e o update de texto" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
