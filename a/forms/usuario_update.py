@@ -10,4 +10,4 @@ class UserUpdateForm(forms.ModelForm):
 class UsuarioUpdateForm(forms.ModelForm):
 	class Meta:
 		model = Usuario
-		fields = ['cpf','lattes', 'foto']
+		fields = ['cpf','lattes']

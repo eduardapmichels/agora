@@ -144,19 +144,24 @@ def user_update(request,user_id):
 
 		if form.is_valid():
 			if cpf.isdigit():
-				try:
-					usuario_cpf = Usuario.objects.get(cpf=cpf)
-					mensagem = 'Erro! Já existe um usuário com o mesmo cpf'
+				if cpf != usuario.cpf:
+					try:
+						usuario_cpf = Usuario.objects.get(cpf=cpf)
+						mensagem = 'Erro! Já existe um usuário com o mesmo cpf'
 
-					context = {
-						'form': form,
-						'form_usuario': form_usuario,
-						'mensagem': mensagem,
-					}
-					if usuario_cpf:
-						return render(request, 'a/user_update.html', context)
+						context = {
+							'form': form,
+							'form_usuario': form_usuario,
+							'mensagem': mensagem,
+						}
+						if usuario_cpf:
+							return render(request, 'a/user_update.html', context)
 
-				except Usuario.DoesNotExist:
+					except Usuario.DoesNotExist:
+						user = form.save()
+						usuario = form_usuario.save()
+						return redirect('a:user_read', user_id)
+				else:
 					user = form.save()
 					usuario = form_usuario.save()
 					return redirect('a:user_read', user_id)

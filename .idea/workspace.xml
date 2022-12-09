@@ -6,6 +6,13 @@
   <component name="ChangeListManager">
     <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Não dá para acessar se estiver logado">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/forms/usuario_update.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/usuario_update.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/models/usuario.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/usuario.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/templates/a/user_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_read.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/views/autenticacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/autenticacao.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/agora/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/agora/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/img/perfil.png" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -172,7 +179,14 @@
       <option name="project" value="LOCAL" />
       <updated>1670582236799</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="Não dá para acessar se estiver logado">
+      <created>1670582943924</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1670582943924</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
