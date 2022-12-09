@@ -23,8 +23,7 @@
                     {% if pasta.assunto_geral == assunto %}
                         <tr>
                             <td><a href="{% url 'a:pasta_texto_list' pasta.id %}">{{pasta.topico}}</a></td>
-                            <td><a class="btn btn-light" href="{% url 'a:pasta_tematica_update' pasta.id %}"> Atualizar Pasta Temática</a></td>
-                            <td><a class="btn btn-light" href="{% url 'a:pasta_tematica_delete' pasta.id %}"> - Deletar Pasta Temática</a></td>
+
                         </tr>
                     {% endif %}
                 {% endfor %}

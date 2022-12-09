@@ -1,14 +1,16 @@
 {% extends "menu.html" %}
 {% block content %}
+{% load permission_tags %}
 
+<div>
 {% if pasta %}
-        <div id="infotextoread"><h1>{{pasta.topico}}</h1>
-        <h4>{{pasta.assunto_geral}}</h4>
-        <p>{{pasta.descricao}}</p>
-        <p><i>{{pasta.observacao}}</i></p>
-
-
-        </br></br></br></div>
+        <div id="infotextoread">
+            <h1>{{pasta.topico}}</h1>
+            <h4>{{pasta.assunto_geral}}</h4>
+            <p>{{pasta.descricao}}</p>
+            <p><i>{{pasta.observacao}}</i></p>
+            </br></br></br>
+        </div>
         <div>
             <table class="table">
                 <tr>
@@ -21,11 +23,30 @@
                         <td>{{texto.user.first_name}} {{texto.user.last_name}}</td>
                     </tr>
                 {% endfor %}
-            </table>
+             </table>
             </br></br>
         </div>
 {% else %}
     <div><h1>Pastas Temáticas</h1></br></br></br></div>
     <p>Não há nenhuma pasta cadastrada, ainda :)</p>
 {% endif %}
+</div>
+<div>
+{% if user.is_authenticated %}
+    {% if user|has_role:'autor' %}
+        <div class="row">
+            <a class="btn btn-light" href="{% url 'a:texto_create' user.id %}">+ Adicionar texto</a>
+        </div>
+    {% endif %}
+    {% if user|has_role:'professor' %}
+        <div class="row">
+            <a class="btn btn-light" href="{% url 'a:pasta_tematica_update' pasta.id %}"> Atualizar Pasta Temática</a>
+        </div>
+        <div class="row">
+            <a class="btn btn-light" href="{% url 'a:pasta_tematica_delete' pasta.id %}"> Deletar Pasta Temática</a>
+        </div>
+    {% endif %}
+{% endif %}
+</div>
+
 {% endblock content %}
