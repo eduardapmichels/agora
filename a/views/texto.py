@@ -82,7 +82,7 @@ def texto_create(request, user_id):
 			return render(request,'a/texto_create.html', context)
 	else:
 		return redirect('index')
-@login_required
+
 @has_role_decorator('autor')
 def texto_delete(request,user_id,texto_id):
 	user = get_object_or_404(User, pk = texto_id)

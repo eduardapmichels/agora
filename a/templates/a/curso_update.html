@@ -1,0 +1,12 @@
+{% extends 'menu.html' %}
+{% block content %}
+<div>
+	<h1>Novo curso</h1></br>
+</br></br>
+</div>
+	<form action="{% url 'a:curso_update' curso.id %}" method="POST">
+		{%csrf_token%}
+		{{form_curso.as_p}}
+		<input type = 'submit' value="Salvar" class="btn btn-light"></button>
+	</form>
+{% endblock content %}

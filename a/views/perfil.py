@@ -59,7 +59,7 @@ def change_autor(request, user_id):
 
 		else:
 			senha = request.POST.get('senha')
-			senha_autor = '@utor.ifrsAgOrA_pac.MAN_:)_SENHAMAGICA'
+			senha_autor = 'autoresfilosofais'
 			if senha == senha_autor:
 				context = {
 					'usuario':usuario,
@@ -92,7 +92,7 @@ def change_professor(request, user_id):
 
 		else:
 			senha = request.POST.get('senha')
-			senha_prof = 'pr0F55OR.ifrsAgOrA_pac.MAN_:)_SENHAMAGICA'
+			senha_prof = 'profspodemcontrolaromundo'
 			if senha == senha_prof:
 				context = {
 					'usuario':usuario,

@@ -19,12 +19,9 @@ def pasta_texto_list(request, pasta_id):
 	return render(request, 'a/pasta_texto_list.html', context)
 
 def pasta_texto_delete(request, pasta_id):
-	pasta = get_object_or_404(PastaTematica, pk=assunto_id)
+	pasta = get_object_or_404(PastaTematica, pk=pasta_id)
 	pasta.delete()
-	context = {
-
-	}
-	return render(request, 'a/pasta_texto_list.html', context)
+	return redirect('a:pasta', pasta_id)
 
 def pasta_tematica_create(request):
 	mensagem = False

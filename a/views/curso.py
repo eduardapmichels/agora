@@ -39,18 +39,18 @@ def curso_delete(request,curso_id):
 
 @has_role_decorator('professor')
 def curso_update(request, curso_id):
-    curso_id = get_object_or_404(Curso, pk = curso_id)
+    curso = get_object_or_404(Curso, pk = curso_id)
     if request.method == 'POST':
-        form = CursoForm(request.POST, instance = curso_id)
+        form = CursoForm(request.POST, instance = curso)
         if form.is_valid():
             form.save()
             return redirect('a:curso_list')
 
         else:
-            context = {'form_curso': form}
-            return render(request, 'a/curso_create.html', context)
+            context = {'form_curso': form, 'curso':curso}
+            return render(request, 'a/curso_update.html', context)
 
     else:
-        form = CursoForm()
-        context = {'form_curso': form}
-        return render(request,'a/curso_create.html', context)
+        form = CursoForm(instance = curso)
+        context = {'form_curso': form, 'curso':curso}
+        return render(request,'a/curso_update.html', context)
