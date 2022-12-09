@@ -8,16 +8,16 @@
 		<p>{{mensagem}}</p>
 	{% endif %}
 
-	{% if usuario|has_role:"autor" %}
-		<form action="{% url 'a:change_professor' usuario.id %}" method="POST">
+	{% if user|has_role:"autor" %}
+		<form action="{% url 'a:change_professor' user.id %}" method="POST">
 				{%csrf_token%}
 				{{form.as_p}}
 			<button type = 'submit' class="btn btn-light">Enviar</button>
 		</form>
 
 
-	{% elif usuario|has_role:"usuario" %}
-		<form action="{% url 'a:change_autor' usuario.id %}" method="POST">
+	{% elif user|has_role:"usuario" %}
+		<form action="{% url 'a:change_autor' user.id %}" method="POST">
 				{%csrf_token%}
 				{{form.as_p}}
 			<button type = 'submit' class="btn btn-light">Enviar</button>

@@ -52,7 +52,7 @@ def pasta_tematica_update(request, pasta_tematica_id):
 		form = PastaTematicaForm(request.POST, instance = pasta)
 		if form.is_valid():
 			form.save()
-			return redirect('a:assuntos_pasta_list')
+			return redirect('a:pasta_texto_list', pasta_tematica_id)
 		else:
 			context = {
 				'form': form,

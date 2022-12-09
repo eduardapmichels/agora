@@ -14,11 +14,11 @@ def texto_read(request, texto_id):
 	avaliacao = Avaliacao.objects.filter(texto = texto)
 	if len(avaliacao)!=0:
 		avaliacao = Avaliacao.objects.get(texto = texto)
-	context = {
-		'texto': texto,
-		'comentarios': comentarios,
-		'avaliacao':avaliacao,
-	}
+		context = {
+			'texto': texto,
+			'comentarios': comentarios,
+			'avaliacao':avaliacao,
+		}
 	return render(request, 'a/texto_read.html', context)
 
 

@@ -21,9 +21,16 @@
                             <td>{{usuario.last_name}}</td>
                             <td>{{usuario.username}}</td>
                             <td>{{usuario.email}}</td>
-                            <td>Role</td>
+                            {% if usuario|has_role:'professor' %}
+                            <td>Professor</td>
+                            {% elif usuario|has_role:'autor' %}
+                            <td>Autor</td>
+                            {% elif usuario|has_role:'usuario' %}
+                            <td>Usuario</td>
+                            {% endif %}
                             <td>
                                 <a href="{% url 'a:user_delete_prof' usuario.id %}" class="btn btn-light">Deletar</a>
+                                <a href="{% url 'a:user_update_prof' usuario.id %}" class="btn btn-light">Trocar papel</a>
                             </td>
                         </tr>
                     {% endfor %}

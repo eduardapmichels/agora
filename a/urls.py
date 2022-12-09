@@ -26,6 +26,7 @@ urlpatterns = [
 	#/a/usuarios
 	path('usuarios/', views.user_list, name = 'user_list'),
 	path('usuarios/delete/<int:user_id>/', views.user_delete_prof, name = 'user_delete_prof'),
+	path('usuarios/update/<int:user_id>/', views.user_update_prof, name = 'user_update_prof'),
 
 	# /a/assunto_geral/
 	path('assunto_geral/', views.assuntos_pasta_list, name='assuntos_pasta_list'),
