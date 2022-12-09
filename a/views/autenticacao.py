@@ -75,28 +75,36 @@ def user_create(request):
 
 
 def user_login(request):
-	form = LoginForm()
-	if request.method == 'GET':
+	if request.user.is_authenticated:
+		mensagem = 'Você já está autenticado, deseja fazer logout?'
 		context = {
-			'form':form
+			'mensagem': mensagem
 		}
-		return render(request, 'a/user_login.html', context)
+		return redirect('a:user_read', request.user.id)
 
-	else:	
-		username = request.POST.get('username')
-		senha = request.POST.get('senha')
-		user = authenticate(username = username, password = senha)
-
-		if user:
-			login(request, user)
-			return redirect('index')
-		else:
-			mensagem = 'Usuário ou senha inválidos'
+	else:
+		form = LoginForm()
+		if request.method == 'GET':
 			context = {
-				'form':form,
-				'mensagem':mensagem
+				'form':form
 			}
 			return render(request, 'a/user_login.html', context)
+
+		else:
+			username = request.POST.get('username')
+			senha = request.POST.get('senha')
+			user = authenticate(username = username, password = senha)
+
+			if user:
+				login(request, user)
+				return redirect('index')
+			else:
+				mensagem = 'Usuário ou senha inválidos'
+				context = {
+					'form':form,
+					'mensagem':mensagem
+				}
+				return render(request, 'a/user_login.html', context)
 
 
 @login_required
