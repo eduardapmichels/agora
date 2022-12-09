@@ -4,19 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Avaliado ?">
-      <change afterPath="$PROJECT_DIR$/a/templates/a/user_update_prof.html" afterDir="false" />
+    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Falta: exportar texto, busca&#10;&#10;Arrumar a margem do texto, das descrições&#10;&#10;Index responsivo">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/pasta_tematica.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/pasta_tematica.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/texto.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/texto.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_proprio.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_proprio.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/user_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_read.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/user_update.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/user_update.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/autenticacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/autenticacao.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/perfil.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/perfil.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/texto_read.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/texto_read.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -260,7 +250,14 @@
       <option name="project" value="LOCAL" />
       <updated>1670608057632</updated>
     </task>
-    <option name="localTasksCounter" value="29" />
+    <task id="LOCAL-00029" summary="Falta: exportar texto, busca&#10;&#10;Arrumar a margem do texto, das descrições&#10;&#10;Index responsivo">
+      <created>1670614017105</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1670614017105</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -291,7 +288,8 @@
     <MESSAGE value="A" />
     <MESSAGE value="Usuários troca de papel pronto" />
     <MESSAGE value="Avaliado ?" />
-    <option name="LAST_COMMIT_MESSAGE" value="Avaliado ?" />
+    <MESSAGE value="Falta: exportar texto, busca&#10;&#10;Arrumar a margem do texto, das descrições&#10;&#10;Index responsivo" />
+    <option name="LAST_COMMIT_MESSAGE" value="Falta: exportar texto, busca&#10;&#10;Arrumar a margem do texto, das descrições&#10;&#10;Index responsivo" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

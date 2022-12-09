@@ -29,8 +29,10 @@
     {% block background %}
       <div class="container" id="content">
         <div class="row">
-          {% block content %}
-          {% endblock content %}
+            <div class="col-12">
+              {% block content %}
+              {% endblock content %}
+            </div>
         </div>
       </div>
     {% endblock background %}
