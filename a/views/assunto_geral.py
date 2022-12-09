@@ -17,16 +17,15 @@ def assuntos_pasta_list(request):
 	}
 	return render(request, 'a/assuntos_pasta_list.html', context)
 
-def assunto_geral_delete(request,assunto_id):
+@has_role_decorator('professor')
+def assuntogeral_delete(request,assunto_id):
 	assuntos= get_object_or_404(AssuntoGeral, pk = assunto_id)
-	assuntos.delete()
-	context={
+	assuntos.delete()\
 
-	}
-	return render(request, 'a/assuntos_pasta_list.html', context)
+	return redirect('a:assuntos_pasta_list')
 
 
-
+@has_role_decorator('professor')
 def assuntogeral_create(request):
 	mensagem= False
 	if request.method == 'POST':
@@ -34,13 +33,14 @@ def assuntogeral_create(request):
 		if form.is_valid():
 			form.save()
 			mensagem="Assunto Geral criado com sucesso!"
-			return redirect('a:assuntos_pasta_list')
+			return redirect('a:assuntos_pasta_list', mensagem)
 		else:
+			mensagem = 'Preencha os dados corretamente'
 			context= {
 				'form': form,
 				'mensagem':mensagem,
 			}
-			return render (request, 'a/assuntogeral_create.html', context)
+			return render(request, 'a/assuntogeral_create.html', context)
 
 	else:
 		form = AssuntoGeralForm()
@@ -48,3 +48,29 @@ def assuntogeral_create(request):
 			'form':form,
 		}
 		return render(request, 'a/assuntogeral_create.html', context)
+
+@has_role_decorator('professor')
+def assuntogeral_update(request, assunto_geral_id):
+	assunto_geral = get_object_or_404(AssuntoGeral, pk=assunto_geral_id)
+	if request.method == 'POST':
+		form=AssuntoGeralForm(request.POST, instance = assunto_geral)
+		if form.is_valid():
+			form.save()
+			mensagem="Assunto Geral atualizado com sucesso!"
+			return redirect('a:assuntos_pasta_list', mensagem)
+		else:
+			mensagem = 'Preencha os dados corretamente'
+			context= {
+				'form': form,
+				'mensagem':mensagem,
+				'assunto_geral':assunto_geral
+			}
+			return render(request, 'a/assuntogeral_update.html', context)
+
+	else:
+		form = AssuntoGeralForm(instance = assunto_geral)
+		context = {
+			'form':form,
+			'assunto_geral':assunto_geral
+		}
+		return render(request, 'a/assuntogeral_update.html', context)

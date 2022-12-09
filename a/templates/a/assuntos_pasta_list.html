@@ -2,6 +2,10 @@
 {% load permission_tags %}
 {% block content %}
 
+{% if mensagem %}
+    <ul><li>{{mensagem}}</li></ul>
+{% endif %}
+
 <div><h1>Assuntos Gerais</h1></br></br></br></div>
 {% if assuntos %}
     {% for assunto in assuntos %}
@@ -10,18 +14,32 @@
             <table class="table">
                 <tr>
                     <th>Pasta Temática</th>
-                    <th>Trabalhos</th>
+                    <th></th>
+                    <th></th>
                 </tr>
                 {% for pasta in pastas %}
                     {% if pasta.assunto_geral == assunto %}
                         <tr>
                             <td><a href="{% url 'a:pasta_texto_list' pasta.id %}">{{pasta.topico}}</a></td>
-                            <td></td>
+                            <td><a class="btn btn-light" href="{% url 'a:pasta_tematica_update' pasta.id %}"> Atualizar Pasta Temática</a></td>
+                            <td><a class="btn btn-light" href="{% url 'a:pasta_tematica_delete' pasta.id %}"> - Deletar Pasta Temática</a></td>
                         </tr>
                     {% endif %}
                 {% endfor %}
-            </table>
-            <button>Deletar</button>
+            </table></br></br>
+        </div>
+        <div>
+          {% if user.is_authenticated %}
+                {% if user|has_role:'professor' %}
+
+                    <div class="row">
+                        <a class="btn  btn-outline-dark" href="{% url 'a:assuntogeral_update' assunto.id %}">Atualizar Assunto Geral</a>
+                    </div>
+                    <div class="row">
+                        <a class="btn  btn-outline-dark" href="{% url 'a:assuntogeral_delete' assunto.id %}">Deletar Assunto Geral</a>
+                    </div>
+                {% endif %}
+          {% endif %}
             </br></br>
         </div>
 
@@ -33,9 +51,15 @@
 {% endif %}
 {% if user.is_authenticated %}
         {% if user|has_role:'professor' %}
-        <a href="{% url 'a:pasta_tematica_create' %}">Criar pasta temática</a>
-        </br></br>
-        <a href="{% url 'a:assuntogeral_create' %}">Cadastrar Assunto Geral:</a>
-        {% endif %}
+
+            <div class="row">
+                <a class="btn  btn-light" href="{% url 'a:pasta_tematica_create' %}">+ Adicionar Pasta Temática</a>
+            </div>
+            <div class="row">
+                <a class="btn btn-light" href="{% url 'a:assuntogeral_create' %}">+ Adicionar Assunto Geral</a>
+            </div>
+
+
+    {% endif %}
     {% endif %}
 {% endblock content %}

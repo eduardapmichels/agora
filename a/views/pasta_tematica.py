@@ -18,10 +18,10 @@ def pasta_texto_list(request, pasta_id):
 	}
 	return render(request, 'a/pasta_texto_list.html', context)
 
-def pasta_texto_delete(request, pasta_id):
-	pasta = get_object_or_404(PastaTematica, pk=pasta_id)
+def pasta_tematica_delete(request, pasta_tematica_id):
+	pasta = get_object_or_404(PastaTematica, pk=pasta_tematica_id)
 	pasta.delete()
-	return redirect('a:pasta', pasta_id)
+	return redirect('a:assuntos_pasta_list')
 
 def pasta_tematica_create(request):
 	mensagem = False
@@ -44,4 +44,28 @@ def pasta_tematica_create(request):
 			'form': form,
 		}
 		return render(request, 'a/pasta_tematica_create.html', context)
+
+def pasta_tematica_update(request, pasta_tematica_id):
+	mensagem = False
+	pasta = get_object_or_404(PastaTematica, pk = pasta_tematica_id)
+	if request.method == 'POST':
+		form = PastaTematicaForm(request.POST, instance = pasta)
+		if form.is_valid():
+			form.save()
+			return redirect('a:assuntos_pasta_list')
+		else:
+			context = {
+				'form': form,
+				'mensagem': mensagem,
+				'pasta':pasta
+			}
+			return render(request, 'a/pasta_tematica_update.html', context)
+
+	else:
+		form = PastaTematicaForm(instance = pasta)
+		context = {
+			'form': form,
+			'pasta':pasta
+		}
+		return render(request, 'a/pasta_tematica_update.html', context)
 

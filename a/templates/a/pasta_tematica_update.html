@@ -1,0 +1,17 @@
+{% extends "menu.html" %}
+{% block content %}
+	<br><br><br>
+	<div><h1>Pasta Temática</h1></br></br></div>
+
+  {% if mensagem %}
+		<h3>{{ mensagem }}</h3>
+	{% else %}
+
+		<form method="post" action=" {% url 'a:pasta_tematica_update' pasta.id %}">
+			{% csrf_token %}
+			{{form.as_p}}
+			<input type="submit" value="Salvar">
+		</form>
+{% endif %}
+
+{% endblock content %}

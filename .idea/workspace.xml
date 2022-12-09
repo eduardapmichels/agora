@@ -5,12 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Tirei foto e arrumei o update">
+      <change afterPath="$PROJECT_DIR$/a/templates/a/assuntogeral_update.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/a/templates/a/pasta_tematica_update.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/forms/avaliacao_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/avaliacao_form.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/forms/comentario_form.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/comentario_form.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_read.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/avaliacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/avaliacao.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/comentarios.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/comentarios.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/templates/a/assuntos_pasta_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/assuntos_pasta_list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/views/assunto_geral.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/assunto_geral.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/views/pasta_tematica.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/pasta_tematica.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -199,7 +200,14 @@
       <option name="project" value="LOCAL" />
       <updated>1670586004719</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="Tirei foto e arrumei o update">
+      <created>1670588640676</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1670588640676</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">

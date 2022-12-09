@@ -29,12 +29,16 @@ urlpatterns = [
 
 	# /a/assunto_geral/
 	path('assunto_geral/', views.assuntos_pasta_list, name='assuntos_pasta_list'),
-	path('assunto_geral/<int:pasta_id>/', views.pasta_texto_list, name='pasta_texto_list'),
 	path('assunto_geral/create/', views.assuntogeral_create, name="assuntogeral_create"),
+	path('assunto_geral/<int:assunto_geral_id>/update/',views.assuntogeral_update, name="assuntogeral_update"),
+	path('assunto_geral/<int:assunto_geral_id>/delete/',views.assuntogeral_delete, name="assuntogeral_delete"),
 
 
 	# /a/pasta_tematica/
 	path('pasta_tematica/create/', views.pasta_tematica_create, name="pasta_tematica_create"),
+	path('pasta_tematica/update/<int:pasta_tematica_id>/', views.pasta_tematica_update, name="pasta_tematica_update"),
+	path('pasta_tematica/delete/<int:pasta_tematica_id>/', views.pasta_tematica_delete, name="pasta_tematica_delete"),
+	path('assunto_geral/<int:pasta_id>/', views.pasta_texto_list, name='pasta_texto_list'),
 
 	# /a/textos
 	path('texto/<int:texto_id>/', views.texto_read, name='texto_read'),
