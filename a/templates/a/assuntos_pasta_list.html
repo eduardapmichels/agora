@@ -73,5 +73,18 @@
     {% endfor %}
 </table>
 
+</br></br>
+<h4>Textos sem pastas específicadas</h4>
+<table class="table">
+    {% for texto in textos %}
+        {% if texto.pasta_tematica %}
+        {% else %}
+            <tr>
+                <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.pasta_tematica}}</a></td>
+            </tr>
+        {% endif %}
+    {% endfor %}
+</table>
+
 
 {% endblock content %}
