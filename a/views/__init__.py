@@ -6,4 +6,4 @@ from .texto import *
 from .comentarios import *
 from .avaliacao import *
 from .curso import *
-from .busca import *
+from .exportar import *

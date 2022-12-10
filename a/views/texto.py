@@ -124,6 +124,3 @@ def textos_proprios(request,user_id):
 	else:
 		return redirect('index')
 
-
-def texto_export(request, texto_id):
-	pass

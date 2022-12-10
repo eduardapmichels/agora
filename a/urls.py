@@ -47,6 +47,7 @@ urlpatterns = [
 	path('texto/<int:texto_id>/deletar_comentario/<int:user_id>/<int:comentario_id>/', views.comentario_delete, name='comentario_delete'),
 	path('texto/<int:texto_id>/avaliar', views.avaliacao_create, name = 'avaliacao_create'),
 	path('texto/<int:texto_id>/deletar_avaliacao/<int:avaliacao_id>/', views.avaliacao_delete, name = 'avaliacao_delete'),
+	path('texto/<int:texto_id>/exportar', views.texto_export, name = 'texto_export'),
 
 	#/a/cursos/
 	path('curso/', views.curso_list, name='curso_list'),

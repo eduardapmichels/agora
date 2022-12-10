@@ -5,14 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="SET_NULL">
-      <change afterPath="$PROJECT_DIR$/a/forms/busca_form.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/a/templates/a/busca.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/a/templates/a/pdf_output.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/a/views/exportar.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/assuntos_pasta_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/assuntos_pasta_list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/pasta_texto_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/pasta_texto_list.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_read.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/views/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/assunto_geral.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/assunto_geral.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/views/texto.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/texto.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/footer.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/menu.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/menu.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -291,7 +294,14 @@
       <option name="project" value="LOCAL" />
       <updated>1670633397017</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="SET_NULL">
+      <created>1670665653443</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1670665653443</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -333,11 +343,6 @@
           <url>file://$PROJECT_DIR$/a/views/texto.py</url>
           <line>7</line>
           <option name="timeStamp" value="1" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/a/forms/busca_form.py</url>
-          <line>10</line>
-          <option name="timeStamp" value="2" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
