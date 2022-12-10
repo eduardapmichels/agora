@@ -135,7 +135,7 @@ def change_professor(request, user_id):
 		if request.method == 'GET':
 			context = {
 				'form':form,
-				'user':user,
+				'user':user
 				'mensagem':mensagem,
 				'usuario':usuario
 			}
@@ -143,7 +143,7 @@ def change_professor(request, user_id):
 
 		else:
 			senha = request.POST.get('senha')
-			senha_prof = 'profspodemcontrolaromundo'
+			senha_prof = 'profilosofando'
 			if senha == senha_prof:
 				context = {
 					'user':user,
