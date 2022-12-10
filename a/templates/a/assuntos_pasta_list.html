@@ -16,8 +16,6 @@
             <table class="table">
                 <tr>
                     <th>Pasta Temática</th>
-                    <th></th>
-                    <th></th>
                 </tr>
                 {% for pasta in pastas %}
                     {% if pasta.assunto_geral == assunto %}
@@ -58,8 +56,22 @@
             </div>
             <div class="row">
                 <a class="btn  btn-light" href="{% url 'a:assuntogeral_create' %}">Adicionar Assunto Geral</a>
-            </div>
+            </div></br></br>
         </div>
         {% endif %}
 {% endif %}
+
+<h4>Pastas Temáticas sem assuntos específicados</h4>
+<table class="table">
+    {% for pasta in pastas %}
+        {% if pasta.assunto_geral %}
+        {% else %}
+            <tr>
+                <td><a href="{% url 'a:pasta_texto_list' pasta.id %}">{{pasta.topico}}</a></td>
+            </tr>
+        {% endif %}
+    {% endfor %}
+</table>
+
+
 {% endblock content %}
