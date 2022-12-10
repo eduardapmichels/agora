@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from a.models.curso import Curso
 from django.core.validators import MaxValueValidator, MinValueValidator
 import datetime
+from jsonfield import JSONField
 
 class Texto(BaseModel):
     """Textos"""
@@ -17,11 +18,12 @@ class Texto(BaseModel):
     curso = models.ForeignKey(Curso, on_delete = models.SET_NULL, null = True, blank = True)
     publico = models.BooleanField(default = False)
     avaliado = models.BooleanField(default = False)
-    palavra_chave1 = models.CharField(max_length = 30, null = True, blank = True)
-    palavra_chave2 = models.CharField(max_length=30, null = True, blank = True)
-    palavra_chave3 = models.CharField(max_length=30, null=True, blank=True)
-    palavra_chave4 = models.CharField(max_length=30, null=True, blank=True)
-    palavra_chave5 = models.CharField(max_length=30, null=True, blank=True)
+    palavras_chave = models.CharField(max_length = 200, help_text = 'Separe os valores por vírgula:"a,b,c"')
+    #palavra_chave1 = models.CharField(max_length = 30, null = True, blank = True)
+    #palavra_chave2 = models.CharField(max_length=30, null = True, blank = True)
+    #palavra_chave3 = models.CharField(max_length=30, null=True, blank=True)
+    #palavra_chave4 = models.CharField(max_length=30, null=True, blank=True)
+    #palavra_chave5 = models.CharField(max_length=30, null=True, blank=True)
 
     class Meta():
         """É possível criar objetos AssuntoGeral"""

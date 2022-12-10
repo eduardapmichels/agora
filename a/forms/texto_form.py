@@ -7,5 +7,5 @@ class TextoForm(forms.ModelForm):
     """Documentação"""
     class Meta:
         model = Texto
-        fields = ['titulo', 'resumo', 'pasta_tematica', 'texto', 'ano_publicacao', 'curso', 'publico']
+        fields = ['titulo', 'resumo', 'pasta_tematica', 'texto', 'ano_publicacao', 'curso', 'publico', 'palavras_chave']
 

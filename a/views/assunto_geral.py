@@ -7,7 +7,6 @@ from a.models.pasta_tematica import PastaTematica
 from a.forms.assuntogeral_form import AssuntoGeralForm
 from a.models.texto import Texto
 
-
 def assuntos_pasta_list(request):
 	assuntos = AssuntoGeral.objects.all()
 	pastas = PastaTematica.objects.all()
@@ -15,7 +14,7 @@ def assuntos_pasta_list(request):
 	context = {
 		'assuntos': assuntos,
 		'pastas': pastas,
-		'textos':textos
+		'textos':textos,
 	}
 	return render(request, 'a/assuntos_pasta_list.html', context)
 

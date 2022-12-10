@@ -8,3 +8,4 @@ from .avaliacao import *
 from .curso import *
 from .exportar import *
 from .favoritos import *
+from .texto_filter import *

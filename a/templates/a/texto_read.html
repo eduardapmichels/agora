@@ -36,6 +36,10 @@
         </div>
         {% endif %}
 
+        {% if texto.palavras_chave %}
+            <p><b>Palavras-chave:</b> {{texto.palavras_chave}}</p>
+        {% endif %}
+
         <!--Texto-->
         <div>
             </br></br>
@@ -44,7 +48,6 @@
         </div>
         <div>
             <a class="btn btn-light" href="{% url 'a:texto_export' texto.id %}">Exportar em pdf</a>
-            <a class="btn btn-light" href="{% url 'a:texto_export_docx' texto.id %}">Exportar em docx</a>
         </div>
 
 

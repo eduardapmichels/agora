@@ -57,6 +57,9 @@ urlpatterns = [
 	path('curso/<int:curso_id>/update', views.curso_update, name='curso_update'),
 	path('curso/<int:curso_id>/delete', views.curso_delete, name='curso_delete'),
 
+	#/a/textofiltro
+	path('textos/', views.texto_filter, name = 'texto_filter'),
+
 
 	#/a/autores
 	path('autores/', views.autores_texto_list, name = 'autores_texto_list'),

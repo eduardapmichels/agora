@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'a',
     'rolepermissions',
+    'django_filters',
+    'jsonfield'
 ]
 
 #AUTH_USER_MODEL = 'a.Usuario'

@@ -44,9 +44,9 @@
                 </div>
             </div>
         </div>
-        {% endif %}
-        {% if palavra_chave1 != None or palavra_chave2 != None or palavra_chave3 != None or palavra_chave4 != None or palavra_chave5 != None %}
-            <h6>Palavras-chave: </h6> {% if palavra_chave1 != None %}<p>{{ texto.palavra_chave1 }}, {% endif %}{% if palavra_chave2 != None %}{{ texto.palavra_chave2 }}, {% endif %}{% if palavra_chave3 != None %}{{ texto.palavra_chave3 }}, {% endif %}{% if palavra_chave4 != None %}{{ texto.palavra_chave4 }}, {% endif %}{% if palavra_chave5 != None %}{{ texto.palavra_chave5 }}.{% endif %}</p>
+ </br></br>
+        {% if texto.palavras_chave %}
+            <p><b>Palavras-chave:</b> {{texto.palavras_chave}}</p>
         {% endif %}
         <!--Texto-->
         <div>

@@ -1,0 +1,38 @@
+{% extends 'menu.html' %}
+{% block content %}
+<h1>Busca de Texto</h1>
+
+<div>
+    </br>
+    <form method="GET" >
+        <table class="table">
+        {{filter.form.as_table}}
+        </table>
+        <input class="btn btn-light" type="submit" value="Pesquisar">
+    </form>
+</div>
+</br></br>
+<table class="table">
+    <tr>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Ano de publicação</th>
+        <th>Pasta Temática</th>
+        <th>Curso</th>
+        <th>Palavras-Chave</th>
+    </tr>
+
+    {% for texto in textos %}
+    <tr>
+        <th>{{texto.titulo}}</th>
+        <th>{{texto.user.first_name}} {{texto.user.last_name}}</th>
+        <th>{{texto.ano_publicacao}}</th>
+        <th>{{texto.pasta_tematica}}</th>
+        <th>{{texto.curso}}</th>
+        <th>{{texto.palavra_chave}}</th>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock content %}
