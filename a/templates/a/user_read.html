@@ -16,6 +16,7 @@
 					<li class="list-group-item">Email: {{user.email}}</li>
 					<li class="list-group-item">CPF: {{usuario.cpf}}</li>
 					<li class="list-group-item">Currículo Lattes: {{usuario.lattes}}</li>
+					<li class="list-group-item"><a class="btn btn-light" href="{% url 'a:favoritos' user.id %}">Favoritos</a></li>
 				</ul>
 				<div class="card-body">
 					{% if user|has_role:'professor' %}

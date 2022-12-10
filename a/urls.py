@@ -22,6 +22,7 @@ urlpatterns = [
 	path('perfil/<int:user_id>/texto/<int:texto_id>/publicar/', views.texto_pub, name='texto_pub'),
 	path('perfil/<int:user_id>/texto/<int:texto_id>/update/', views.texto_update, name='texto_update'),
 	path('perfil/<int:user_id>/texto/<int:texto_id>/delete/', views.texto_delete, name='texto_delete'),
+	path('perfil/<int:user_id>/favoritos/', views.favoritos, name='favoritos'),
 
 	#/a/usuarios
 	path('usuarios/', views.user_list, name = 'user_list'),
@@ -48,6 +49,7 @@ urlpatterns = [
 	path('texto/<int:texto_id>/avaliar', views.avaliacao_create, name = 'avaliacao_create'),
 	path('texto/<int:texto_id>/deletar_avaliacao/<int:avaliacao_id>/', views.avaliacao_delete, name = 'avaliacao_delete'),
 	path('texto/<int:texto_id>/exportar', views.texto_export, name = 'texto_export'),
+	path('texto/<int:texto_id>/exportardocx', views.texto_export, name = 'texto_export_docx'),
 
 	#/a/cursos/
 	path('curso/', views.curso_list, name='curso_list'),
@@ -55,4 +57,11 @@ urlpatterns = [
 	path('curso/<int:curso_id>/update', views.curso_update, name='curso_update'),
 	path('curso/<int:curso_id>/delete', views.curso_delete, name='curso_delete'),
 
+
+	#/a/autores
+	path('autores/', views.autores_texto_list, name = 'autores_texto_list'),
+	path('autores/favoritar/<int:autor_id>/', views.adicionar_autor_favorito, name = 'adicionar_autor_favorito'),
+	path('autores/removerfavorito/<int:autor_id>/', views.remover_autor_favorito, name = 'remover_autor_favorito'),
+	path('autores/favoritar_texto/<int:texto_id>/', views.adicionar_texto_favorito, name = 'adicionar_texto_favorito'),
+	path('autores/remover_textofavorito/<int:texto_id>/', views.remover_texto_favorito, name = 'remover_texto_favorito'),
 ]

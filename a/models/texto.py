@@ -17,6 +17,11 @@ class Texto(BaseModel):
     curso = models.ForeignKey(Curso, on_delete = models.SET_NULL, null = True, blank = True)
     publico = models.BooleanField(default = False)
     avaliado = models.BooleanField(default = False)
+    palavra_chave1 = models.CharField(max_length = 30, null = True, blank = True)
+    palavra_chave2 = models.CharField(max_length=30, null = True, blank = True)
+    palavra_chave3 = models.CharField(max_length=30, null=True, blank=True)
+    palavra_chave4 = models.CharField(max_length=30, null=True, blank=True)
+    palavra_chave5 = models.CharField(max_length=30, null=True, blank=True)
 
     class Meta():
         """É possível criar objetos AssuntoGeral"""

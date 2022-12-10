@@ -1,0 +1,48 @@
+{% extends 'menu.html' %}
+{% block content %}
+<div xmlns="http://www.w3.org/1999/html">
+	<h1>Favoritos</h1></br>
+</br></br>
+</div>
+{% if autores_favoritos or texto_favoritos%}
+    {% if autores_favoritos %}
+        <div>
+            <h3>Autores Favoritos</h3>
+            <table class="table">
+                <tr>
+                    <th>Autor</th>
+                    <th></th>
+                </tr>
+                {% for autor in autores_favoritos %}
+                    <tr>
+                        <td>{{autor.first_name}} {{autor.last_name}}</td>
+                        <td><a class="btn btn-light" href="{% url 'a:remover_autor_favorito' autor.id %}">Remover autor dos favoritos</a></td>
+                    </tr>
+                {% endfor %}
+            </table></br></br></br>
+        </div>
+    {% endif %}
+    {% if texto_favoritos %}
+        <div>
+
+            <h3>Textos Favoritos</h3>
+            <table class="table">
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th></th>
+                </tr>
+                {% for texto in texto_favoritos %}
+                    <tr>
+                        <td>{{texto.titulo}}</td>
+                        <td>{{texto.user}}</td>
+                        <td><a class="btn btn-light" href="{% url 'a:remover_texto_favorito' texto.id %}">Remover texto dos favoritos</a></td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% endif %}
+{% else %}
+    <p>Não há nenhum texto ou autor favoritados :(</p>
+{% endif %}
+{% endblock content %}

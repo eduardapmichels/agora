@@ -61,11 +61,10 @@
         {% endif %}
 {% endif %}
 
-<h4>Pastas Temáticas sem assuntos específicados</h4>
+<h4>Pastas Temáticas sem assuntos específicos</h4>
 <table class="table">
     {% for pasta in pastas %}
-        {% if pasta.assunto_geral %}
-        {% else %}
+        {% if pasta.assunto_geral == None %}
             <tr>
                 <td><a href="{% url 'a:pasta_texto_list' pasta.id %}">{{pasta.topico}}</a></td>
             </tr>
@@ -74,13 +73,12 @@
 </table>
 
 </br></br>
-<h4>Textos sem pastas específicadas</h4>
+<h4>Textos sem pastas específicas</h4>
 <table class="table">
     {% for texto in textos %}
-        {% if texto.pasta_tematica %}
-        {% else %}
+        {% if texto.pasta_tematica == None %}
             <tr>
-                <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.pasta_tematica}}</a></td>
+                <td><a href="{% url 'a:texto_read' texto.id %}">{{texto}}</a></td>
             </tr>
         {% endif %}
     {% endfor %}

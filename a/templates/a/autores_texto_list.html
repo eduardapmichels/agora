@@ -1,0 +1,53 @@
+{% extends "menu.html" %}
+{% load permission_tags %}
+{% block content %}
+
+{% if mensagem %}
+    <ul><li>{{mensagem}}</li></ul>
+{% endif %}
+
+<div><h1>Autores</h1></br></br></br></div>
+{% if autores %}
+    {% for autor in autores %}
+        <div>
+            <div>
+                <h4>{{autor.first_name}} {{autor.last_name}}</h4>
+            </div>
+
+            <table class="table">
+                <tr>
+                    <th>Textos</th>
+                    <th></th>
+                </tr>
+                {% for texto in textos %}
+                    {% if texto.user == autor %}
+                        <tr>
+                            <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.titulo}}</a></td>
+                            {% if user.is_authenticated %}
+                                {% if texto in texto_favoritos %}
+                                    <td><a href="{% url 'a:remover_texto_favorito' texto.id %}" class="btn btn-light">Remover texto dos Favoritos</a></td>
+                                {% else %}
+                                    <td><a href="{% url 'a:adicionar_texto_favorito' texto.id %}" class="btn btn-light">Adicionar texto aos Favoritos</a></td>
+                                {% endif %}
+                            {% endif %}
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            </table>
+            {% if user.is_authenticated %}
+                <div class="row">
+                {% if autor in autores_favoritos %}
+                    <a class="btn btn-light" href="{% url 'a:remover_autor_favorito' autor.id %}">Remover autor dos favoritos</a>
+                {% else %}
+                    <a class="btn btn-light" href="{% url 'a:adicionar_autor_favorito' autor.id %}">Adicionar autor aos favoritos</a>
+                {% endif %}
+                </div>
+            {% endif %}
+        </br></br>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Não há nenhum autor cadastrado :)</p>
+{% endif %}
+
+{% endblock content %}

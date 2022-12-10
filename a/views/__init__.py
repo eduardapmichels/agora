@@ -7,3 +7,4 @@ from .comentarios import *
 from .avaliacao import *
 from .curso import *
 from .exportar import *
+from .favoritos import *

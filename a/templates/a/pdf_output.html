@@ -29,20 +29,7 @@
                 <h1>{{texto.titulo}}</h1></br>
             </div>
             <div class = 'row'>
-            {% if texto.curso != None %}
-                <h4><b>{{texto.user}} | {{texto.ano_publicacao}} | {{texto.curso}}</b></h4>
-            {% else %}
-                <h4><br>{{texto.user}} | {{texto.ano_publicacao}}</br></h4>
-            {% endif %}
-            </div>
-            <div class = 'row'>
-                {% if texto.pasta_tematica != None %}
-                    {% if pasta_tematica.assunto != None %}
-                        <h6><b>{{texto.pasta_tematica.topico}} | {{texto.pasta_tematica.assunto_geral.assunto}}</b></h6>
-                    {% else %}
-                         <h6><b>{{texto.pasta_tematica.topico}}</b></h6>
-                    {% endif %}
-                {% endif %}
+                <h4><b>{{texto.user}} | {{texto.ano_publicacao}}</b></b>
             </div>
         </div>
 
@@ -58,7 +45,9 @@
             </div>
         </div>
         {% endif %}
-
+        {% if palavra_chave1 != None or palavra_chave2 != None or palavra_chave3 != None or palavra_chave4 != None or palavra_chave5 != None %}
+            <h6>Palavras-chave: </h6> {% if palavra_chave1 != None %}<p>{{ texto.palavra_chave1 }}, {% endif %}{% if palavra_chave2 != None %}{{ texto.palavra_chave2 }}, {% endif %}{% if palavra_chave3 != None %}{{ texto.palavra_chave3 }}, {% endif %}{% if palavra_chave4 != None %}{{ texto.palavra_chave4 }}, {% endif %}{% if palavra_chave5 != None %}{{ texto.palavra_chave5 }}.{% endif %}</p>
+        {% endif %}
         <!--Texto-->
         <div>
             </br></br>
