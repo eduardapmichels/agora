@@ -14,3 +14,6 @@ def index(request):
 		'assuntos':assuntos
 	}
 	return render(request, 'content.html', context)
+
+def sobre(request):
+	return render(request, 'sobre.html')

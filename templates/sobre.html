@@ -1,21 +1,23 @@
 {% extends "menu.html" %}
 {% block content %}
-<table class="table">
-    <tr>
-        <th>Funcionalidade</th>
-        <th>Modelo</th>
-        <th>URL</th>
-        <th>View</th>
-        <th>Template</th>
-        <th>Responsável</th>
-    </tr>
-    <tr>
-        <td>RF001 - CRIAR USUÁRIO</td>
-        <td>a.Usuario e django.contrib.auth.models.User</td>
-        <td>"cadastro/"</td>
-        <td>a/autenticacao.user_create</td>
-        <td>a/templates/a/user_create.html</td>
-        <td></td>
-    </tr>
-</table>
+<div class="container">
+    <table class="table">
+        <tr>
+            <th>Funcionalidade</th>
+            <th>Modelo</th>
+            <th>URL</th>
+            <th>View</th>
+            <th>Template</th>
+            <th>Responsável</th>
+        </tr>
+        <tr>
+            <td>RF001 - CRIAR USUÁRIO</td>
+            <td>a.Usuario e django.contrib.auth.models.User</td>
+            <td>"cadastro/"</td>
+            <td>a/autenticacao.user_create</td>
+            <td>a/templates/a/user_create.html</td>
+            <td></td>
+        </tr>
+    </table>
+</div>
 {% endblock content %}
