@@ -29,7 +29,7 @@
                 <h1>{{texto.titulo}}</h1></br>
             </div>
             <div class = 'row'>
-                <h4><b>{{texto.user}} | {{texto.ano_publicacao}}</b></b>
+                <h4><b>{{texto.user.first_name}} {{texto.user.last_name}} | {{texto.ano_publicacao}}</b></h4>
             </div>
         </div>
 
@@ -44,6 +44,7 @@
                 </div>
             </div>
         </div>
+        {% endif %}
  </br></br>
         {% if texto.palavras_chave %}
             <p><b>Palavras-chave:</b> {{texto.palavras_chave}}</p>

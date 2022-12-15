@@ -85,12 +85,11 @@ def texto_create(request, user_id):
 
 @has_role_decorator('autor')
 def texto_delete(request,user_id,texto_id):
-	user = get_object_or_404(User, pk = texto_id)
+	user = get_object_or_404(User, pk = user_id)
 	if request.user == user:
 		texto = get_object_or_404(Texto, pk = texto_id)
-		pasta = texto.pasta_tematica
 		texto.delete()
-		return redirect('a:textos_proprios', user_id)
+		return redirect('a:textos_proprios', user.id)
 	else:
 		return redirect('index')
 

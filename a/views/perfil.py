@@ -10,8 +10,15 @@ from a.forms.usuario_role import UsuarioRoleForm
 @login_required
 def user_read(request, user_id):
 	user = get_object_or_404(User, pk = user_id)
-	usuario = get_object_or_404(Usuario, pk = user_id)
 	if request.user == user:
+		try:
+			usuario = Usuario.objects.get(user_id = user.id)
+
+		except Usuario.DoesNotExist:
+			if user.is_superuser:
+				usuario = Usuario(user=user)
+				usuario.save()
+
 		context = {
 			'usuario': usuario,
 			'user':user

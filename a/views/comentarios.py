@@ -42,7 +42,7 @@ def comentario_create(request, texto_id, user_id):
 
 @login_required
 def comentario_delete(request,texto_id, user_id,comentario_id):
-	user_id = get_object_or_404(User, pk = user_id)
+	user = get_object_or_404(User, pk = user_id)
 	texto = get_object_or_404(Texto, pk = texto_id)
 	if request.user == user or request.user==texto.user:
 		comentario = get_object_or_404(Comentario, pk = comentario_id)

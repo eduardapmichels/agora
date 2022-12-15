@@ -24,12 +24,12 @@
 
     {% for texto in textos %}
     <tr>
-        <th>{{texto.titulo}}</th>
-        <th>{{texto.user.first_name}} {{texto.user.last_name}}</th>
-        <th>{{texto.ano_publicacao}}</th>
-        <th>{{texto.pasta_tematica}}</th>
-        <th>{{texto.curso}}</th>
-        <th>{{texto.palavra_chave}}</th>
+        <td>{{texto.titulo}}</td>
+        <td>{{texto.user.first_name}} {{texto.user.last_name}}</td>
+        <td>{{texto.ano_publicacao}}</td>
+        <td>{{texto.pasta_tematica}}</td>
+        <td>{{texto.curso}}</td>
+        <td>{{texto.palavras_chave}}</td>
     </tr>
     {% endfor %}
 

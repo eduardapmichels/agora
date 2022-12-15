@@ -20,17 +20,19 @@
                     <th></th>
                 </tr>
                 {% for texto in textos %}
-                    {% if texto.user == autor %}
-                        <tr>
-                            <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.titulo}}</a></td>
-                            {% if user.is_authenticated %}
-                                {% if texto in texto_favoritos %}
-                                    <td><a href="{% url 'a:remover_texto_favorito' texto.id %}" class="btn btn-light">Remover texto dos Favoritos</a></td>
-                                {% else %}
-                                    <td><a href="{% url 'a:adicionar_texto_favorito' texto.id %}" class="btn btn-light">Adicionar texto aos Favoritos</a></td>
+                    {% if texto.publico == True or request.user|has_role:'professor' or request.user == texto.user %}
+                        {% if texto.user == autor %}
+                            <tr>
+                                <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.titulo}}</a></td>
+                                {% if user.is_authenticated %}
+                                    {% if texto in texto_favoritos %}
+                                        <td><a href="{% url 'a:remover_texto_favorito' texto.id %}" class="btn btn-light">Remover texto dos Favoritos</a></td>
+                                    {% else %}
+                                        <td><a href="{% url 'a:adicionar_texto_favorito' texto.id %}" class="btn btn-light">Adicionar texto aos Favoritos</a></td>
+                                    {% endif %}
                                 {% endif %}
-                            {% endif %}
-                        </tr>
+                            </tr>
+                        {% endif %}
                     {% endif %}
                 {% endfor %}
             </table>

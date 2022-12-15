@@ -3,7 +3,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from a.models.texto import Texto
 
 def texto_filter(request):
-    textos = Texto.objects.order_by('titulo')
+    textos = Texto.objects.filter(publico=True).order_by('titulo')
     filtro = TextoFilter(request.GET, queryset = textos)
     textos = filtro.qs
     context = {
