@@ -6,6 +6,7 @@ from a.forms.texto_form import TextoForm
 from a.models.texto import Texto
 from a.models.comentario import Comentario
 from a.models.avaliacao import Avaliacao
+from rolepermissions.checkers import has_role
 
 
 def texto_read(request, texto_id):
@@ -86,7 +87,7 @@ def texto_create(request, user_id):
 @has_role_decorator('autor')
 def texto_delete(request,user_id,texto_id):
 	user = get_object_or_404(User, pk = user_id)
-	if request.user == user:
+	if request.user == user or has_role(request.user, ['professor']):
 		texto = get_object_or_404(Texto, pk = texto_id)
 		texto.delete()
 		return redirect('a:textos_proprios', user.id)
@@ -97,7 +98,7 @@ def texto_delete(request,user_id,texto_id):
 @has_role_decorator('autor')
 def texto_pub(request,user_id,texto_id):
 	user = get_object_or_404(User, pk = user_id)
-	if request.user == user:
+	if request.user == user or has_role(request.user, ['professor']):
 		texto = get_object_or_404(Texto, pk=texto_id)
 		if texto.publico==True:
 			texto.publico=False

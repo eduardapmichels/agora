@@ -4,6 +4,7 @@ from rolepermissions.decorators import has_role_decorator, has_permission_decora
 from a.models.texto import Texto
 from a.models.avaliacao import Avaliacao
 from a.forms.avaliacao_form import AvaliacaoForm
+from rolepermissions.checkers import has_role
 
 
 @has_role_decorator('professor')

@@ -6,9 +6,15 @@
 {% if pasta %}
         <div id="infotextoread">
             <h1>{{pasta.topico}}</h1>
-            <h4>{{pasta.assunto_geral}}</h4>
-            <p>{{pasta.descricao}}</p>
-            <p><i>{{pasta.observacao}}</i></p>
+            {% if pasta.assunto_geral %}
+                <h4>{{pasta.assunto_geral}}</h4>
+            {% endif %}
+            {% if pasta.descricao %}
+                <p>{{pasta.descricao}}</p>
+            {% endif%}
+            {% if pasta.observacao%}
+                <p><i>{{pasta.observacao}}</i></p>
+            {% endif %}
             </br></br></br>
         </div>
         <div>
@@ -62,8 +68,4 @@
     {% endif %}
 {% endif %}
 </div>
-
-
-
-
 {% endblock content %}

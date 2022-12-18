@@ -13,14 +13,14 @@ urlpatterns = [
 	path('perfil/<int:user_id>/', views.user_read, name='user_read'),
 	path('perfil/<int:user_id>/change_autor/', views.change_autor, name='change_autor'),
 	path('perfil/<int:user_id>/change_professor/', views.change_professor, name='change_professor'),
-	path('perfil/<int:user_id>/delete', views.user_delete, name = 'user_delete'),
-	path('perfil/<int:user_id>/update', views.user_update, name = 'user_update'),
+	path('perfil/<int:user_id>/delete/', views.user_delete, name = 'user_delete'),
+	path('perfil/<int:user_id>/update/', views.user_update, name = 'user_update'),
 
 	path('perfil/<int:user_id>/texto/', views.textos_proprios, name='textos_proprios'),
 	path('<int:user_id>/texto/create/', views.texto_create, name='texto_create'),
-	path('<int:user_id>/texto/<int:texto_id>/publicar/', views.texto_pub, name='texto_pub'),
-	path('<int:user_id>/texto/<int:texto_id>/update/', views.texto_update, name='texto_update'),
+	path('<int:user_id>/texto/<int:texto_id>/publico/', views.texto_pub, name='texto_pub'),
 	path('<int:user_id>/texto/<int:texto_id>/delete/', views.texto_delete, name='texto_delete'),
+	path('<int:user_id>/texto/<int:texto_id>/update/', views.texto_update, name='texto_update'),
 
 	#/a/usuarios
 	path('usuarios/', views.user_list, name = 'user_list'),
@@ -51,9 +51,9 @@ urlpatterns = [
 	path('texto/<int:texto_id>/', views.texto_read, name='texto_read'),
 	path('texto/<int:texto_id>/comentar/<int:user_id>/', views.comentario_create, name='comentario_create'),
 	path('texto/<int:texto_id>/deletar_comentario/<int:user_id>/<int:comentario_id>/', views.comentario_delete, name='comentario_delete'),
-	path('texto/<int:texto_id>/avaliar', views.avaliacao_create, name = 'avaliacao_create'),
+	path('texto/<int:texto_id>/avaliar/', views.avaliacao_create, name = 'avaliacao_create'),
 	path('texto/<int:texto_id>/deletar_avaliacao/<int:avaliacao_id>/', views.avaliacao_delete, name = 'avaliacao_delete'),
-	path('texto/<int:texto_id>/exportar', views.texto_export, name = 'texto_export'),
+	path('texto/<int:texto_id>/exportar/', views.texto_export, name = 'texto_export'),
 
 
 	#/a/textofiltro
@@ -68,4 +68,6 @@ urlpatterns = [
 	path('autores/removertextofavorito/<int:texto_id>/', views.remover_texto_favorito, name = 'remover_texto_favorito'),
 	path('perfil/<int:user_id>/favoritos/', views.favoritos, name='favoritos'),
 
+
+	path('autor/<int:autor_id>', views.autor_textos, name = 'autor_textos')
 ]

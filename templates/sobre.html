@@ -1,6 +1,6 @@
 {% extends "menu.html" %}
 {% block content %}
-<div class="container">
+<div class="container" id = 'sobre'>
     <table class="table">
         <tr>
             <th>Funcionalidade</th>
@@ -17,6 +17,326 @@
             <td>a/autenticacao.user_create</td>
             <td>a/templates/a/user_create.html</td>
             <td></td>
+        </tr>
+        <tr>
+            <td>RF002 - LOGAR USUÁRIO</td>
+            <td>django.contrib.auth.models.User</td>
+            <td>"login/"</td>
+            <td>a/autenticacao.user_login</td>
+            <td>a/templates/a/user_login.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF003 - REALIZAR LOGOUT DE USUÁRIO</td>
+            <td>django.contrib.auth.models.User</td>
+            <td>"a/perfil/int:user_id/logout/"</td>
+            <td>a/autenticacao.user_logout</td>
+            <td> a/templates/a/user_read.html </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF001 - LEITURA DE UM USUÁRIO</td>
+            <td>django.contrib.auth.models.User e a.Usuario</td>
+            <td>"a/perfil/int:user_id/"</td>
+            <td>a/perfil.user_read</td>
+            <td>a/templates/a/user_read.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF004 - MUDAR PAPEL PARA AUTOR</td>
+            <td>django.contrib.auth.models.User e a.Usuario</td>
+            <td>"a/perfil/int:user_id/change_autor/"</td>
+            <td>a/perfil.change_autor</td>
+            <td>a/templates/a/change_role_pass.html</td>
+            <td>Eduarda Michels</td>
+        </tr>
+         <tr>
+            <td>RF005 - MUDAR PAPEL PARA PROFESSOR</td>
+            <td>django.contrib.auth.models.User e a.Usuario</td>
+            <td>"a/perfil/int:user_id/change_professor/"</td>
+            <td>a/perfil.change_professor</td>
+            <td>a/templates/a/change_role_pass.html</td>
+            <td>Eduarda Michels</td>
+        </tr>
+        <tr>
+            <td>RF006 - DELETAR USUÁRIO</td>
+            <td>django.contrib.auth.models.User e a.Usuario</td>
+            <td>"a/perfil/int:user_id/delete/"</td>
+            <td>a/perfil.user_delete</td>
+            <td>a/templates/a/user_read.html</td>
+            <td></td>
+        </tr>
+         <tr>
+            <td>RF007 - ATUALIZAR USUÁRIO</td>
+            <td>django.contrib.auth.models.User e a.Usuario</td>
+            <td>"a/perfil/int:user_id/update/"</td>
+            <td>a/perfil.user_update</td>
+            <td>a/templates/a/user_update.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF002 - LISTAR TEXTOS AUTORAIS</td>
+            <td>a.Texto</td>
+            <td>"a/perfil/int:user_id/texto/"</td>
+            <td>a/texto.textos_proprios</td>
+            <td>a/templates/a/texto_proprio.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF008 - CRIAR TEXTO</td>
+            <td>a.Texto</td>
+            <td>"a/int:user_id/texto/create/"</td>
+            <td>a/texto.texto_create</td>
+            <td>a/templates/a/texto_create.html</td>
+            <td>Eduarda Michels</td>
+        </tr>
+        <tr>
+            <td>RNF003 - PUBLICAR/PRIVAR TEXTO</td>
+            <td>a.Texto</td>
+            <td>"a/int:user_id/texto/int:texto_id/publico/"</td>
+            <td>a/texto.texto_pub</td>
+            <td>a/templates/a/texto_read.html</td>
+            <td>Eduarda Michels</td>
+        </tr>
+        <tr>
+            <td>RF009 - DELETAR TEXTO</td>
+            <td>a.Texto</td>
+            <td>"a/int:user_id/texto/int:texto_id/delete/"</td>
+            <td>a/texto.texto_delete</td>
+            <td>a/templates/a/texto_read.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF010 - ATUALIZAR TEXTO</td>
+            <td>a.Texto</td>
+            <td>"a/int:user_id/texto/int:texto_id/update/"</td>
+            <td>a/texto.texto_update</td>
+            <td>a/templates/a/texto_update.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF004 - LISTAR USUÁRIOS</td>
+            <td>django.contrib.auth.models.User e a.Usuario</td>
+            <td>"a/usuarios/"</td>
+            <td>a/perfil.user_list</td>
+            <td>a/templates/a/user_list.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF005 - DELETAR USUÁRIO POR PROFESSOR</td>
+            <td>django.contrib.auth.models.User e a.Usuario</td>
+            <td>"a/usuarios/delete/int:user_id/"</td>
+            <td>a/perfil.user_delete_prof</td>
+            <td>a/templates/a/user_list.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF006 - MUDAR USUÁRIO DE PAPEL</td>
+            <td>django.contrib.auth.models.User</td>
+            <td>"a/usuarios/update/int:user_id/"</td>
+            <td>a/perfil.user_update_prof</td>
+            <td>a/templates/a/user_update_prof.html</td>
+            <td>Eduarda Michels</td>
+        </tr>
+        <tr>
+            <td>RF011 - LISTAR ASSUNTO GERAL E PASTA TEMÁTICA</td>
+            <td>a.AssuntoGeral, a.PastaTemática</td>
+            <td>"a/assunto_geral/"</td>
+            <td>a/assunto_geral.assuntos_pasta_list</td>
+            <td>a/templates/a/assuntos_pasta_list.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF012 - CRIAR ASSUNTO GERAL</td>
+            <td>a.AssuntoGeral</td>
+            <td>"a/assunto_geral/create/"</td>
+            <td>a/assunto_geral.assuntogeral_create</td>
+            <td>a/templates/a/assuntogeral_create.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF013 - ATUALIZAR ASSUNTO GERAL</td>
+            <td>a.AssuntoGeral</td>
+            <td>"a/assunto_geral/int:assunto_geral_id/update/"</td>
+            <td>a/assunto_geral.assuntogeral_update</td>
+            <td>a/templates/a/assuntogeral_update.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF014 - DELETAR ASSUNTO GERAL</td>
+            <td>a.AssuntoGeral</td>
+            <td>"a/assunto_geral/int:assunto_geral_id/delete/"</td>
+            <td>a/assunto_geral.assuntogeral_delete</td>
+            <td>a/templates/a/assuntos_pasta_list.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF015 - LISTAR PASTA TEMÁTICA E TEXTOS</td>
+            <td>a.Texto, a.PastaTemática</td>
+            <td>"a/pasta_tematica/int:pasta_id/"</td>
+            <td>a/pasta_tematica.pasta_texto_list</td>
+            <td>a/templates/a/pasta_texto_list.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF016 - CRIAR PASTA TEMÁTICA</td>
+            <td>a.PastaTemática</td>
+            <td>"a/pasta_tematica/create/"</td>
+            <td>a/pasta_tematica.pasta_tematica_create</td>
+            <td>a/templates/a/pasta_tematica_create.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF017 - ATUALIZAR PASTA TEMÁTICA</td>
+            <td>a.PastaTematica</td>
+            <td>"a/pasta_tematica/update/int:pasta_tematica_id/"</td>
+            <td>a/pasta_tematica.pasta_tematica_update</td>
+            <td>a/templates/a/pasta_tematica_update.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF007 - DELETAR PASTA TEMÁTICA</td>
+            <td>a.PastaTemática</td>
+            <td>"a/pasta_tematica/delete/int:pasta_tematica_id/"</td>
+            <td>a/pasta_tematica.pasta_tematica_delete</td>
+            <td>a/templates/a/assuntos_pasta_list.html</td>
+            <td></td>
+        </tr>
+            <tr>
+            <td>RNF007 - LISTAR CURSO</td>
+            <td>a.Curso</td>
+            <td>"a/curso/"</td>
+            <td>a/curso.curso_list</td>
+            <td>a/templates/a/curso_list.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF008 - CRIAR CURSO</td>
+            <td>a.Curso</td>
+            <td>"a/curso/create/"</td>
+            <td>a/curso.curso_create</td>
+            <td>a/templates/a/curso_create.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF009 - ATUALIZAR CURSO</td>
+            <td>a.Curso</td>
+            <td>"a/curso/int:curso_id/update/"</td>
+            <td>a/curso.curso_update</td>
+            <td>a/templates/a/curso_update.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF010 - DELETAR CURSO</td>
+            <td>a.Curso</td>
+            <td>"a/curso/int:curso_id/delete/"</td>
+            <td>a/.curso_delete</td>
+            <td>a/templates/a/curso_list.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RF019 - LER TEXTO</td>
+            <td>a.Texto</td>
+            <td>"a/texto/int:curso_id/"</td>
+            <td>a/texto.texto_read</td>
+            <td>a/templates/a/texto_read.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF011 - COMENTAR TEXTO</td>
+            <td>a.Texto e a.Comentario</td>
+            <td>"a/texto/int:texto_id/comentar/int:user_id/"</td>
+            <td>a/comentarios.comentario_create</td>
+            <td>a/templates/a/comentario_create.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF012 - DELETAR COMENTÁRIO</td>
+            <td>a.Comentario</td>
+            <td>"a/texto/int:texto_id/deletar_comentario/int:user_id/int:comentario_id"</td>
+            <td>a/comentarios.comentario_delete</td>
+            <td>a/templates/a/texto_read.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF013 - AVALIAR TEXTO</td>
+            <td>a.Texto e a.Avaliacao</td>
+            <td>"a/texto/int:texto_id/avaliar/"</td>
+            <td>a/avaliacao.avaliacao_create</td>
+            <td>a/templates/a/avaliacao_create.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF014 - DELETAR AVALIAÇÃO</td>
+            <td>a.Avaliacao</td>
+            <td>"a/texto/int:texto_id/deletar_avaliacao/int:avaliacao_id"</td>
+            <td>a/avaliacao.avaliacao_delete</td>
+            <td>a/templates/a/texto_read.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF015 - BUSCA POR FILTRO</td>
+            <td>a.Texto</td>
+            <td>"a/textos/"</td>
+            <td>a/texto_filter.texto_filter</td>
+            <td>a/templates/a/texto_filter.html</td>
+            <td>Eduarda Michels</td>
+        </tr>
+        <tr>
+            <td>RNF016 - LISTAR AUTORES</td>
+            <td>a.Usuario, a.Texto, django.contrib.auth.models.User</td>
+            <td>"a/autores/"</td>
+            <td>a/favoritos.autores_texto_list</td>
+            <td>a/templates/a/autores_texto_list.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF017 - FAVORITAR AUTOR</td>
+            <td>a.Usuario, django.contrib.auth.models.User</td>
+            <td>"a/autores/favoritarautor/int:autor_id/"</td>
+            <td>a/favoritos.adicionar_autor_favorito</td>
+            <td>a/templates/a/autores_texto_list.html</td>
+            <td>Eduarda Michels</td>
+        </tr>
+        <tr>
+            <td>RNF018 - REMOVER AUTOR DOS FAVORITOS</td>
+            <td>a.Usuario, django.contrib.auth.models.User</td>
+            <td>"a/autores/removerautorfavorito/int:autor_id/"</td>
+            <td>a/favoritos.remover_autor_favorito</td>
+            <td>a/templates/a/autores_texto_list.html</td>
+            <td>Eduarda Michels</td>
+        </tr>
+        <tr>
+            <td>RNF019 - FAVORITAR TEXTO</td>
+            <td>a.Usuario, a.Texto</td>
+            <td>"a/autores/favoritartexto/int:texto_id/"</td>
+            <td>a/favoritos.adicionar_texto_favorito</td>
+            <td>a/templates/a/autores_texto_list.html</td>
+            <td>Eduarda Michels</td>
+        </tr>
+        <tr>
+            <td>RNF020 - REMOVER TEXTO DOS FAVORITOS</td>
+            <td>a.Usuario, a.Texto</td>
+            <td>"a/autores/removertextofavorito/int:texto_id/"</td>
+            <td>a/favoritos.remover_texto_favorito</td>
+            <td>a/templates/a/autores_texto_list.html</td>
+            <td>Eduarda Michels</td>
+        </tr>
+        <tr>
+            <td>RNF021 - LISTAR FAVORITOS</td>
+            <td>a.Usuario, django.contrib.auth.models.User</td>
+            <td>"a/perfil/int:user_id/favoritos/"</td>
+            <td>a/favoritos.favoritos</td>
+            <td>a/templates/a/favoritos.html</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>RNF022 - EXPORTAR TEXTO EM PDF</td>
+            <td>a.Texto</td>
+            <td>"a/texto/int:texto_id/exportar/"</td>
+            <td>a/exportar.texto_export</td>
+            <td>a/templates/a/pdf_output.html</td>
+            <td>Eduarda Michels</td>
         </tr>
     </table>
 </div>

@@ -4,6 +4,7 @@ from rolepermissions.decorators import has_role_decorator, has_permission_decora
 from django.contrib.auth.models import User, Group
 from a.models.usuario import Usuario
 from a.models.texto import Texto
+from rolepermissions.checkers import has_role
 
 
 
@@ -70,7 +71,6 @@ def favoritos(request, user_id):
     user = get_object_or_404(User, pk = user_id)
     if request.user == user:
         usuario = get_object_or_404(Usuario, pk = user_id)
-        print(usuario)
         autores_favoritos = usuario.autores_favoritos.all()
         texto_favoritos = usuario.texto_favoritos.all()
         context = {
@@ -81,3 +81,19 @@ def favoritos(request, user_id):
 
     else:
         return ('index')
+
+
+def autor_textos(request, autor_id):
+    autor = get_object_or_404(User, pk = autor_id)
+    if has_role(autor, ['autor']):
+        textos = Texto.objects.filter(user = autor)
+        context = {
+            'autor':autor,
+            'textos':textos
+        }
+        return render(request, 'a/autor_textos.html', context)
+    else:
+        context = {
+            'mensagem':'Esse usuário não é um autor'
+        }
+        return render(request, 'a/autor_textos.html', context)

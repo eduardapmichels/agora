@@ -4,6 +4,7 @@ from rolepermissions.decorators import has_role_decorator, has_permission_decora
 from django.contrib.auth.models import User
 from a.models.curso import Curso
 from a.forms.curso_form import CursoForm
+from rolepermissions.checkers import has_role
 
 
 @has_role_decorator('professor')

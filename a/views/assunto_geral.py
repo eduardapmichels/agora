@@ -6,6 +6,7 @@ from a.models.assunto_geral import AssuntoGeral
 from a.models.pasta_tematica import PastaTematica
 from a.forms.assuntogeral_form import AssuntoGeralForm
 from a.models.texto import Texto
+from rolepermissions.checkers import has_role
 
 def assuntos_pasta_list(request):
 	assuntos = AssuntoGeral.objects.all()

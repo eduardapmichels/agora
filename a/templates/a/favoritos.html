@@ -15,7 +15,7 @@
                 </tr>
                 {% for autor in autores_favoritos %}
                     <tr>
-                        <td>{{autor.first_name}} {{autor.last_name}}</td>
+                        <td><a href = "{% url 'a:autor_textos' autor.id %}">{{autor.first_name}} {{autor.last_name}}</a></td>
                         <td><a class="btn btn-light" href="{% url 'a:remover_autor_favorito' autor.id %}">Remover autor dos favoritos</a></td>
                     </tr>
                 {% endfor %}

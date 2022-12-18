@@ -8,6 +8,7 @@ from django.contrib.auth.models import User
 from a.models.usuario import Usuario
 from a.forms.usuario_update import UsuarioUpdateForm, UserUpdateForm
 from django.contrib.auth.forms import UserCreationForm
+from rolepermissions.checkers import has_role
 
 def user_create(request):
 	if request.user.is_authenticated:
@@ -130,7 +131,8 @@ def user_login(request):
 @login_required
 def user_logout(request, user_id):
 	user = get_object_or_404(User, pk = user_id)
-	logout(request)
+	if request.user == user:
+		logout(request)
 	return redirect('index')
 
 @login_required

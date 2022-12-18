@@ -7,13 +7,13 @@ from a.models.pasta_tematica import PastaTematica
 from a.models.texto import Texto
 from a.forms.pasta_tematica_form import PastaTematicaForm
 from a.models.avaliacao import Avaliacao
+from rolepermissions.checkers import has_role
 
 
 def pasta_texto_list(request, pasta_id):
 	pasta = get_object_or_404(PastaTematica, pk = pasta_id)
 	textos = Texto.objects.filter(pasta_tematica = pasta).filter(publico = True)
 	avaliacao = Avaliacao.objects.all()
-	# quantidade de trabalhos em uma pasta tematica
 	context = {
 		'textos': textos,
 		'pasta': pasta,

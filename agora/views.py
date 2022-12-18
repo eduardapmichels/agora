@@ -1,17 +1,17 @@
 from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.models import User
-from a.models.assunto_geral import AssuntoGeral
+from a.models.pasta_tematica import PastaTematica
 
 def index(request):
-	assuntos = list(AssuntoGeral.objects.all())
-	len_assuntos = len(assuntos)
-	if len_assuntos<5:
-		assuntos = assuntos
+	pastas = list(PastaTematica.objects.all())
+	len_pastas = len(pastas)
+	if len_pastas<5:
+		pastas = pastas
 	else:
-		assuntos = assuntos[:5]
+		pastas = pastas[:5]
 
 	context = {
-		'assuntos':assuntos
+		'pastas':pastas
 	}
 	return render(request, 'content.html', context)
 

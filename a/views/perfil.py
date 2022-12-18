@@ -6,16 +6,20 @@ from rolepermissions.roles import assign_role, remove_role
 from django.contrib.auth.models import User
 from a.forms.change_role_pass import ChangeRolePassForm
 from a.forms.usuario_role import UsuarioRoleForm
+from rolepermissions.checkers import has_role
 
 @login_required
 def user_read(request, user_id):
 	user = get_object_or_404(User, pk = user_id)
 	if request.user == user:
 		try:
-			usuario = Usuario.objects.get(user_id = user.id)
+			usuario = Usuario.objects.get(user = user)
 
 		except Usuario.DoesNotExist:
 			if user.is_superuser:
+				assign_role(user, 'usuario')
+				assign_role(user, 'autor')
+				assign_role(user, 'professor')
 				usuario = Usuario(user=user)
 				usuario.save()
 
@@ -39,8 +43,10 @@ def user_list(request):
 @has_role_decorator('professor')
 def user_delete_prof(request, user_id):
 	user = get_object_or_404(User, pk = user_id)
+	usuario = get_object_or_404(Usuario, pk = user_id)
 	user.delete()
-	return redirect('a:user_list')
+	usuario.delete()
+	return redirect('index')
 
 @has_role_decorator('professor')
 def user_update_prof(request, user_id):
@@ -89,8 +95,10 @@ def user_update_prof(request, user_id):
 @login_required
 def user_delete(request, user_id):
 	user = get_object_or_404(User, pk=user_id)
+	usuario = get_object_or_404(Usuario, pk= user_id)
 	if request.user == user:
 		user.delete()
+		usuario.delete()
 		return redirect('index')
 	else:
 		return redirect('index')

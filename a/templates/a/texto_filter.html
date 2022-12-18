@@ -24,7 +24,7 @@
 
     {% for texto in textos %}
     <tr>
-        <td>{{texto.titulo}}</td>
+        <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.titulo}}</a></td>
         <td>{{texto.user.first_name}} {{texto.user.last_name}}</td>
         <td>{{texto.ano_publicacao}}</td>
         <td>{{texto.pasta_tematica}}</td>

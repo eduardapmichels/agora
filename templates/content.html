@@ -8,9 +8,9 @@
     <div class="agoracapa">
         <img src="{% static 'img/fundo_assunto.png' %}" width="100%">
         <ul>
-            <a>Últimos assuntos adicionados</a>
-            {% for assunto in assuntos %}
-                <li><a href="#" class="link_assuntos">{{assunto.assunto}}</a></li>
+            <a>Últimas Pastas Tematicas adicionadas</a>
+            {% for pasta in pastas %}
+                <li><a href="{% url 'a:pasta_texto_list' pasta.id %}" class="link_assuntos">{{pasta.topico}}</a></li>
             {% endfor %}
         </ul>
     </div>

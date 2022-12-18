@@ -5,7 +5,6 @@ from django.contrib.auth.models import User
 from a.models.curso import Curso
 from django.core.validators import MaxValueValidator, MinValueValidator
 import datetime
-from jsonfield import JSONField
 
 class Texto(BaseModel):
     """Textos"""
@@ -14,14 +13,14 @@ class Texto(BaseModel):
     pasta_tematica = models.ForeignKey(PastaTematica, on_delete = models.SET_NULL, null = True, blank = False)
     texto = models.TextField()
     ano_publicacao = models.IntegerField(null=True, blank = False, validators = [MaxValueValidator(datetime.date.today().year), MinValueValidator(2017)])
-    user =  models.ForeignKey(User, on_delete = models.CASCADE, null = True, blank = False)
+    user =  models.ForeignKey(User, on_delete = models.SET_NULL, null = True, blank = False)
     curso = models.ForeignKey(Curso, on_delete = models.SET_NULL, null = True, blank = True)
     publico = models.BooleanField(default = False)
     avaliado = models.BooleanField(default = False)
     palavras_chave = models.CharField(max_length = 200, help_text = 'Separe os valores por vírgula:"a,b,c"', null = True, blank = True)
 
     class Meta():
-        """É possível criar objetos AssuntoGeral"""
+        """É possível criar objetos Texto"""
         abstract = False
     
     def __str__(self):

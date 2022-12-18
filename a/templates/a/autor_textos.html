@@ -1,0 +1,32 @@
+{% extends "menu.html" %}
+{% block content %}
+{% load permission_tags %}
+{% if mensagem %}
+    <ul><li>{{mensagem}}</li></ul>
+{% else %}
+<div>
+      <div id="infotextoread">
+          <h1>{{autor.first_name}} {{autor.last_name}}</h1>
+          </br></br>
+      </div>
+      <div>
+          <table class="table">
+              <tr>
+                  <th>Título</th>
+              </tr>
+              {% if textos %}
+                {% for texto in textos %}
+                    {% if texto.publico or request.user == texto.user or request.user|has_role:'professor' %}
+                    <tr>
+                        <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.titulo}}</a></td>
+                    </tr>
+                {% endfor %}
+              {% else %}
+                    <td>Não há nenhum texto desse autor</td>
+              {% endif %}
+           </table>
+          </br></br>
+      </div>
+</div>
+{% endif %}
+{% endblock content %}

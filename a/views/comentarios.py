@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from a.models.texto import Texto
 from a.models.comentario import Comentario
 from a.forms.comentario_form import ComentarioForm
+from rolepermissions.checkers import has_role
 
 
 @login_required

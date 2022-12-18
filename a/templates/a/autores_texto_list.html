@@ -11,7 +11,7 @@
     {% for autor in autores %}
         <div>
             <div>
-                <h4>{{autor.first_name}} {{autor.last_name}}</h4>
+                <h4><a href="{% url 'a:autor_textos' autor.id %}">{{autor.first_name}} {{autor.last_name}}</a></h4>
             </div>
 
             <table class="table">
@@ -51,5 +51,17 @@
 {% else %}
     <p>Não há nenhum autor cadastrado :)</p>
 {% endif %}
+
+<div></br></br></div><h4>Textos sem autores indentificados</h4></br></div>
+<table class="table">
+    {% for texto in textos %}
+        {% if texto.user == None %}
+            <tr>
+                <td><a href="{% url 'a:texto_read' texto.id %}">{{texto}}</a></td>
+            </tr>
+        {% endif %}
+    {% endfor %}
+</table>
+
 
 {% endblock content %}
