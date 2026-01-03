@@ -1,0 +1,7 @@
+Olá, para a utilização desse projeto você necessitará fazer o download de algumas aplicações.
+
+Python: https://www.python.org/ (utilizamos a versão 3.10.6)
+Django: https://www.djangoproject.com/ (utilizamos a versão 4.0.6)
+Weasyprint: https://weasyprint.org/ (utilizamos a versão 57.1)
+django-filter: https://django-filter.readthedocs.io/en/stable/ (utilizamos a versão 22.1)
+django-role-permissions: https://django-role-permissions.readthedocs.io/en/stable/ (utilizamos a versão 3.1.1)

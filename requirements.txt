@@ -1,0 +1,4 @@
+django-filter==22.1
+django-role-permissions==3.1.1
+weasyprint==57.1
+Django==4.0.6

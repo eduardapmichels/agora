@@ -4,39 +4,23 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Tabela e outras coisas">
-      <change afterPath="$PROJECT_DIR$/a/templates/a/autor_textos.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/footer.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/sobre.css" afterDir="false" />
+    <list default="true" id="497ca085-6d60-4e4d-9996-7016d2c4fcd8" name="Changes" comment="Muitas coisas">
+      <change afterPath="$PROJECT_DIR$/Documentos/Diagrama sem nome.drawio.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documentos/Diagrama sin título.drawio.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documentos/Diagrama sin título.drawio.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documentos/Requisitos funcionais e não funcionais.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Para utilizar a aplicação" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/a/forms/usuario_update.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/forms/usuario_update.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0002_alter_texto_user.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/migrations/0002_alter_texto_user.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/migrations/0003_alter_texto_palavras_chave.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/models/texto.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/models/texto.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/autores_texto_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/autores_texto_list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/favoritos.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/favoritos.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/pasta_texto_list.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/pasta_texto_list.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_filter.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_filter.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/templates/a/texto_read.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/texto_read.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/assunto_geral.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/assunto_geral.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a/templates/a/autor_textos.html" beforeDir="false" afterPath="$PROJECT_DIR$/a/templates/a/autor_textos.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/a/views/autenticacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/autenticacao.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/avaliacao.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/avaliacao.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/comentarios.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/comentarios.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/curso.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/curso.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/exportar.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/exportar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/favoritos.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/favoritos.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/pasta_tematica.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/pasta_tematica.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/perfil.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/perfil.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/texto.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/texto.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a/views/texto_filter.py" beforeDir="false" afterPath="$PROJECT_DIR$/a/views/texto_filter.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/agora/roles.py" beforeDir="false" afterPath="$PROJECT_DIR$/agora/roles.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/agora/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/agora/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/agora/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/agora/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/content.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/content.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/footer.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/footer.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/my_project.dot" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/sobre.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/sobre.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -60,12 +44,16 @@
     <option name="stateVersion" value="1" />
   </component>
   <component name="ProjectId" id="2IaDp3R2lO1TxatXc0PfsYCGBl4" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
     &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/home/eduardamichels/PycharmProjects/agora/a/templates/a&quot;
@@ -372,7 +360,14 @@
       <option name="project" value="LOCAL" />
       <updated>1671122950980</updated>
     </task>
-    <option name="localTasksCounter" value="42" />
+    <task id="LOCAL-00042" summary="Muitas coisas">
+      <created>1671361623732</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1671361623732</updated>
+    </task>
+    <option name="localTasksCounter" value="43" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -387,6 +382,7 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="Comentário feito e aparece no texto_read.html" />
     <MESSAGE value="DB arrumada (?)" />
     <MESSAGE value="Create e delete para avaliacao, read: texto_read.html" />
@@ -410,7 +406,8 @@
     <MESSAGE value="Filtro" />
     <MESSAGE value="Tabela" />
     <MESSAGE value="Tabela e outras coisas" />
-    <option name="LAST_COMMIT_MESSAGE" value="Tabela e outras coisas" />
+    <MESSAGE value="Muitas coisas" />
+    <option name="LAST_COMMIT_MESSAGE" value="Muitas coisas" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

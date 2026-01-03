@@ -20,6 +20,7 @@
                     <tr>
                         <td><a href="{% url 'a:texto_read' texto.id %}">{{texto.titulo}}</a></td>
                     </tr>
+                    {% endif %}
                 {% endfor %}
               {% else %}
                     <td>Não há nenhum texto desse autor</td>

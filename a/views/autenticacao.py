@@ -34,7 +34,7 @@ def user_create(request):
 			first_name = request.POST.get('first_name')
 			email = request.POST.get('email')
 			if form.is_valid():
-				if cpf.isdigit():
+				if cpf.isdigit() and len(cpf)==11:
 					try:
 						usuario_cpf = Usuario.objects.get(cpf=cpf)
 						usuario_email = User.objects.get(email=email)
@@ -62,7 +62,7 @@ def user_create(request):
 						assign_role(user, 'usuario')
 						return redirect('a:user_login')
 				else:
-					mensagem = 'O CPF é composto apenas de números'
+					mensagem = 'O CPF é composto apenas 11 números, nada mais, nada menos'
 					context = {
 						'form': form,
 						'form_usuario': form_usuario,
@@ -145,7 +145,7 @@ def user_update(request,user_id):
 		cpf = request.POST.get('cpf')
 
 		if form.is_valid():
-			if cpf.isdigit():
+			if cpf.isdigit() and len(cpf)==11:
 				if cpf != usuario.cpf:
 					try:
 						usuario_cpf = Usuario.objects.get(cpf=cpf)
@@ -168,12 +168,11 @@ def user_update(request,user_id):
 					usuario = form_usuario.save()
 					return redirect('a:user_read', user_id)
 			else:
-				mensagem = 'O CPF é composto apenas de números'
+				mensagem = 'O CPF é composto apenas por 11 números'
 				context = {
 					'form': form,
 					'form_usuario': form_usuario,
 					'mensagem': mensagem,
-					'form_user': form_user
 				}
 				return render(request, 'a/user_create.html', context)
 
